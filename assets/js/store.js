@@ -260,7 +260,7 @@
       ? "Quoted per event" : "From " + money(k.from_cents);
     return '<section class="section" id="' + esc(k.id) + '">' +
       '<div class="split"><div>' +
-        '<p class="eyebrow">' + esc((k.event_types || []).join(" &middot; ")) + "</p>" +
+        '<p class="eyebrow">' + esc((k.event_types || []).join(" \u00b7 ")) + "</p>" +
         '<h2 style="margin-top:0">' + esc(k.name) + "</h2>" +
         (k.headline ? '<p class="lede">' + esc(k.headline) + "</p>" : "") +
         (k.description ? "<p>" + esc(k.description) + "</p>" : "") +
@@ -282,9 +282,12 @@
   }
 
   function mountPackages() {
+    // Two independent targets: the full list on packages.html and the summary
+    // cards on the home page. Each is drawn if present. Returning early when
+    // the full list was missing left the home page's Packages section empty --
+    // on every page view, since the site launched.
     var el = $("packages");
-    if (!el) return;
-    el.innerHTML = packages.map(packageSection).join("");
+    if (el) el.innerHTML = packages.map(packageSection).join("");
 
     var cards = $("package-cards");
     if (cards) {
@@ -292,7 +295,7 @@
         var from = k.from_cents === null || k.from_cents === undefined
           ? "Quoted per event" : "From " + money(k.from_cents);
         return '<li class="card"><div class="body">' +
-          '<p class="eyebrow">' + esc((k.event_types || []).join(" &middot; ")) + "</p>" +
+          '<p class="eyebrow">' + esc((k.event_types || []).join(" \u00b7 ")) + "</p>" +
           "<h3>" + esc(k.name) + "</h3>" +
           (k.headline ? "<p>" + esc(k.headline) + "</p>" : "") +
           '<div class="foot"><span class="price">' + esc(from) + "</span>" +

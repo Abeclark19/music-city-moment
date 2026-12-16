@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Your order went through.">
-<title>{{name}} — thank you</title>
+<title>Music City Moment — thank you</title>
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0b">
+<!-- Link previews (iMessage, Facebook, Instagram, Slack). These URLs must be
+     absolute, and crawlers do not run JavaScript, so they are written here
+     rather than filled in from data/site.js. Change the domain at launch. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Music City Moment">
+<meta property="og:title" content="Music City Moment — thank you">
+<meta property="og:description" content="Your order went through.">
+<meta property="og:url" content="https://music-city-moment.vercel.app/thanks.html">
+<meta property="og:image" content="https://music-city-moment.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Music City Moment — photo magnets and portraits, made while your guests wait. Nashville, TN.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -32,7 +49,7 @@
 <main id="main">
   <div class="wrap" id="data-problems" hidden></div>
 
-  <section class="wrap" style="padding:72px 0 56px">
+  <section class="wrap" style="padding-block:72px 56px">
     <div class="spotlight" style="max-width:640px;margin:0 auto">
       <h1 style="margin-top:0">Thank you</h1>
       <p class="lede" style="margin:0 auto 18px">
@@ -73,21 +90,6 @@
 
 <script src="data/site.js"></script>
 <script src="assets/js/store.js"></script>
-<script>
-// Stripe appends the session id to this URL. It is shown so a customer has
-// something to quote, and emptied from the address bar afterwards so the
-// reference is not left sitting in browser history or a shared link.
-document.addEventListener("shop:ready", function () {
-  var id = new URLSearchParams(location.search).get("session");
-  var el = document.getElementById("order-ref");
-  if (id && el) {
-    el.textContent = "Reference: " + id.slice(0, 24);
-    history.replaceState(null, "", location.pathname);
-  }
-  // The order is paid, so the cart it came from is finished with.
-  try { localStorage.removeItem("mcm:cart:v1"); } catch (e) { /* nothing to clear */ }
-  Array.prototype.forEach.call(document.querySelectorAll(".cart-count"), function (n) { n.hidden = true; });
-});
-</script>
+<script src="assets/js/thanks.js"></script>
 </body>
 </html>

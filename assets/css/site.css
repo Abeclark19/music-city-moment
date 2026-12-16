@@ -272,13 +272,16 @@ a:hover { color: var(--ink); }
 
 /* --- hero ------------------------------------------------------------------- */
 
-.hero { padding: 84px 0 44px; position: relative; }
+/* padding-block, never the `padding` shorthand: .hero and .section share their
+   element with .wrap, and a shorthand like `84px 0` zeroes the side gutter
+   .wrap sets. On desktop nobody notices; on a phone the text hits the edge. */
+.hero { padding-block: 84px 44px; position: relative; }
 .hero h1 { max-width: 15ch; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; align-items: center; }
 
 /* --- sections ----------------------------------------------------------------- */
 
-.section { padding: 56px 0; }
+.section { padding-block: 56px; }
 .section-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
 .section-head h2 { margin: 0; }
 .section-head h2::after {

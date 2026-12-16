@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Photo magnets and portraits made at real events.">
-<title>{{name}} — gallery</title>
+<title>Music City Moment — gallery</title>
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0b">
+<!-- Link previews (iMessage, Facebook, Instagram, Slack). These URLs must be
+     absolute, and crawlers do not run JavaScript, so they are written here
+     rather than filled in from data/site.js. Change the domain at launch. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Music City Moment">
+<meta property="og:title" content="Music City Moment — gallery">
+<meta property="og:description" content="Photo magnets and portraits made at real events.">
+<meta property="og:url" content="https://music-city-moment.vercel.app/gallery.html">
+<meta property="og:image" content="https://music-city-moment.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Music City Moment — photo magnets and portraits, made while your guests wait. Nashville, TN.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -96,15 +113,6 @@
 
 <script src="data/site.js"></script>
 <script src="assets/js/store.js"></script>
-<script>
-// The gallery is plain markup rather than data-driven, so it borrows the
-// placeholder generator from store.js instead of carrying its own copy.
-document.addEventListener("shop:ready", function () {
-  var src = window.SHOP.placeholder({ photos: [] }, "add a photo");
-  Array.prototype.forEach.call(document.querySelectorAll("img[data-ph]"), function (img) {
-    img.src = src;
-  });
-});
-</script>
+<script src="assets/js/gallery.js"></script>
 </body>
 </html>

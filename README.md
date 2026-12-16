@@ -283,6 +283,43 @@ points there instead.
 
 ---
 
+## Security headers, and what they will block
+
+`vercel.json` sends a Content-Security-Policy that lets the browser run **only
+scripts served from this site**. There are no inline scripts anywhere — the
+last two were moved into `assets/js/` so the policy could forbid them — which
+means an injected `<script>` has nowhere to run.
+
+The consequence to know about: **if you add a third-party script later** — an
+analytics tag, a chat widget, an embedded Calendly — the browser will refuse
+it until its domain is added to `script-src` (and usually `connect-src` and
+`frame-src`) in `vercel.json`. That is the policy working, not a bug. A plain
+*link* to Calendly or Stripe needs no change; only embeds do.
+
+The checkout pages also refuse to be framed by other sites, the browser is
+told the site never needs the camera, microphone or location, and HSTS keeps
+every visit on HTTPS.
+
+## Link previews and icons
+
+Every page carries Open Graph tags, so a link shared by text, Instagram or
+Facebook shows the branded card in `assets/img/og.jpg` instead of a bare URL.
+Crawlers do not run JavaScript, so these — and each page's `<title>` — are
+written into the HTML itself rather than filled in from `data/site.js`.
+
+**The preview URLs are absolute and currently point at
+`https://music-city-moment.vercel.app`.** That address keeps working after a
+custom domain is added, so previews will not break when the domain moves. At
+launch on the real domain, find-and-replace it across the `.html` files so
+shared links show the real address.
+
+`404.html` is the page for a mistyped address. It uses root-absolute paths
+(`/assets/...`) because a missing page can be requested at any depth; it is
+styled on Vercel, and plain on the GitHub Pages preview, which serves from a
+subfolder.
+
+---
+
 ## Running it locally
 
 ```sh
@@ -310,4 +347,7 @@ will tell you so rather than appearing empty.
 - [ ] Deposit and cancellation terms written on `about.html`
 - [ ] `<meta name="description">` edited in each page, not only in `site.js`
 - [ ] Checked on a phone
+- [ ] **On the real domain:** `music-city-moment.vercel.app` replaced in the
+      `og:` tags of every page, so shared links show the real address
+- [ ] Any analytics or chat widget added to `script-src` in `vercel.json`
 - [ ] Contact email is one you read, and is not your personal address
