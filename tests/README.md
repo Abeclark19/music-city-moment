@@ -10,8 +10,8 @@ npm test
 
 Takes two or three minutes. Nothing here touches the network, Stripe, or the
 live site: it builds what it needs into a temporary folder and starts its own
-local servers. It can also run on GitHub after every push — that needs switching on
-once, by hand; see [ci/README.md](ci/README.md).
+local servers. It also runs on GitHub after every push, from
+[.github/workflows/test.yml](../.github/workflows/test.yml).
 
 ## What runs
 
