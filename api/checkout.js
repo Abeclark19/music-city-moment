@@ -10,8 +10,8 @@
    Environment variables, set in the Vercel dashboard:
 
      STRIPE_SECRET_KEY   secret. Never a plain variable, never in the repo.
-     SITE_URL            https://crewautomate.ai
-     ALLOWED_ORIGINS     https://crewautomate.ai
+     SITE_URL            https://music-city-moment.vercel.app   (the real domain, once there is one)
+     ALLOWED_ORIGINS     https://music-city-moment.vercel.app
 
    Because this is served from the same domain as the site, the browser sends
    no Origin header and there is no CORS round trip at all. That is the main

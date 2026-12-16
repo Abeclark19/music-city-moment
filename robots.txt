@@ -1,8 +1,7 @@
-# This deployment is a TEST SITE.
+# This site is NOT FINISHED.
 #
-# It is served from a domain that does not match the business, so it must not
-# be indexed: pages indexed here would compete with the real address later, and
-# wedding content under an unrelated domain is confusing to anyone who finds it.
+# Its content is still placeholder, so it must not be indexed: an unfinished
+# page that gets into search results stays there long after it is fixed.
 #
 # vercel.json sends "x-robots-tag: noindex, nofollow" on every response as well,
 # because a robots.txt only asks crawlers not to CRAWL -- a page already linked

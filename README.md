@@ -5,25 +5,25 @@ events. A static website plus one small server function for taking payment.
 
 | | |
 |---|---|
-| **Test site** | `https://crewautomate.ai` — served by Vercel from this repo |
+| **Site** | `https://music-city-moment.vercel.app` — served by Vercel from this repo |
 | **Preview mirror** | `https://abeclark19.github.io/music-city-moment/` — GitHub Pages. Everything works except checkout |
 | **Checkout** | `api/checkout.js`, deployed with the site |
+| **Domain** | None yet. `musiccitymoment.com` is registered and is the intended address — see "Adding the real domain" below |
 
-> ### This is a test deployment
+> ### Not finished, so hidden from search
 >
-> `crewautomate.ai` is being used to try the site out. It does not match the
-> business, so **every response carries `x-robots-tag: noindex, nofollow`** and
-> `robots.txt` disallows everything. Without that, Google would index wedding
-> content under an unrelated domain, and those pages would still be in the
-> index competing with the real address months later.
+> While the content is still placeholder, **every response carries
+> `x-robots-tag: noindex, nofollow`** and `robots.txt` disallows everything. An
+> unfinished page that gets indexed stays in search results long after it is
+> fixed.
 >
-> **At launch on the real domain, delete `robots.txt` and remove the
-> `x-robots-tag` block from `vercel.json`.** Leaving either in place makes the
-> finished site invisible to search — a slow and very quiet failure.
+> **At launch, delete `robots.txt` and remove the `x-robots-tag` block from
+> `vercel.json`.** Leaving either in place makes the finished site invisible
+> to search — a slow and very quiet failure.
 >
-> While testing, use a **Stripe test key**, not a live one. Test keys begin
-> `sk_test_`. With a live key, a real card on a test site takes real money and
-> you own the refund.
+> Until then, use a **Stripe test key**, not a live one. Test keys begin
+> `sk_test_`. With a live key, a real card on an unfinished site takes real
+> money and you own the refund.
 
 ---
 
@@ -202,41 +202,39 @@ is no second service to keep in step and no CORS round trip at all.
 
 ### What only you can do
 
-Vercel needs your login, so these four steps are yours:
+The Vercel project already deploys from this repo on every push. What is left
+needs your Vercel login:
 
-1. **Point the Vercel project at this repo.** At vercel.com, either add a new
-   project importing `Abeclark19/music-city-moment`, or open the existing
-   crewautomate.ai project and change its Git source to this repo. Framework
-   preset: **Other**. No build command, output directory `.`.
-
-2. **Move the domain.** `crewautomate.ai` is currently attached to the project
-   serving the old "AI Automation Society" page. Remove it there, then add it
-   under **Settings → Domains** on this project. *This takes that page down —
-   which is the point, but it is the irreversible-feeling step.*
-
-3. **Set three environment variables** (Settings → Environment Variables):
+1. **Set three environment variables** (Settings → Environment Variables):
 
    | Name | Value | Type |
    |---|---|---|
    | `STRIPE_SECRET_KEY` | your `sk_test_…` key | **Secret** |
-   | `SITE_URL` | `https://crewautomate.ai` | Plain |
-   | `ALLOWED_ORIGINS` | `https://crewautomate.ai` | Plain |
+   | `SITE_URL` | `https://music-city-moment.vercel.app` | Plain |
+   | `ALLOWED_ORIGINS` | `https://music-city-moment.vercel.app` | Plain |
 
    Then redeploy — environment variables are read at deploy time, so one set
    before a deploy is not picked up by a deploy that already happened.
 
-4. **Check it answers:** `https://crewautomate.ai/api/health` should return
-   `{"ok":true,"products":3,...}`. If that 404s, the functions did not deploy.
+2. **Check it answers:** `https://music-city-moment.vercel.app/api/health` should return
+   `{"ok":true,"products":3,...}`.
 
-### DNS probably needs no change at all
+### Adding the real domain, when you are ready
 
-`crewautomate.ai` already resolves to Vercel's own IP addresses through
-Cloudflare. Moving it between two projects in the same Vercel account usually
-needs no record edits. If Vercel does ask for a record, set it in Cloudflare as
-**DNS-only** (grey cloud) rather than proxied, or the certificate handshake
-fails in a way that looks like the site is simply broken.
+`musiccitymoment.com` is registered at Namecheap and points nowhere yet. When
+the content is real:
 
-There are **no MX records** on the domain, so no email breaks.
+1. In Vercel, **Settings → Domains** → add `musiccitymoment.com` (and `www.`).
+   Vercel shows the DNS records to create; add them at Namecheap.
+2. Change `SITE_URL` and `ALLOWED_ORIGINS` to `https://musiccitymoment.com` and
+   redeploy. **Get this wrong and payment still works, but the customer lands
+   on the old address afterwards** — or checkout is refused as a bad origin.
+3. Replace `https://music-city-moment.vercel.app` in the `og:` tags of every page, so shared links show the
+   real address.
+4. Delete `robots.txt` and the `x-robots-tag` block in `vercel.json`.
+
+The `https://music-city-moment.vercel.app` address keeps working after a domain is added, so nothing breaks in
+between.
 
 ### If you ever host the pages somewhere that cannot run code
 

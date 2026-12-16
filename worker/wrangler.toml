@@ -17,8 +17,8 @@ compatibility_date = "2026-01-01"
 [vars]
 # Which origins may create a checkout. A cross-origin request from anywhere
 # else is refused. Add your custom domain here when you have one.
-ALLOWED_ORIGINS = "https://crewautomate.ai,https://abeclark19.github.io"
+ALLOWED_ORIGINS = "https://music-city-moment.vercel.app,https://abeclark19.github.io"
 
 # Where Stripe sends the customer back to. Must match where the site is served
 # from, including the subfolder if there is one.
-SITE_URL = "https://crewautomate.ai"
+SITE_URL = "https://music-city-moment.vercel.app"
