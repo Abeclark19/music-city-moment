@@ -43,12 +43,22 @@
     // An absolute endpoint is taken at its word; a failed POST reports itself
     // honestly either way. A RELATIVE endpoint is a claim about this host, and
     // on a files-only host like GitHub Pages that claim is false. So ask.
-    var relative = endpoint.charAt(0) === "/";
+    // Anything that is not an absolute URL is a claim about THIS host, so it
+    // gets checked. A page-relative or root-relative path both qualify.
+    var relative = !/^https?:\/\//i.test(endpoint);
     if (relative && !probed) {
+      // Paint the waiting state on EVERY render until the probe has finished,
+      // not only on the one that started it. Checking only `probed` meant a
+      // second render -- the cart draws once, then shop:ready fires -- fell
+      // straight through to a live Pay button while the probe was still in
+      // flight. The end state corrected itself a moment later, but on a slow
+      // connection that leaves a clickable button in front of a customer with
+      // nothing behind it, which is the exact failure this check exists to
+      // prevent.
       el.innerHTML =
         '<button class="btn" style="width:100%" disabled>Checking payment\u2026</button>' +
         '<div id="pay-result"></div>';
-      probe().then(function () { render(); });
+      if (!probing) probe().then(function () { render(); });
       return;
     }
     if (relative && probeFailed) {
@@ -77,18 +87,23 @@
      press -- which is the whole reason this check exists.
      ---------------------------------------------------------------------- */
 
-  var probed = false, probeFailed = false;
+  var probed = false, probeFailed = false, probing = false;
 
   function probe() {
-    probed = true;
+    probing = true;
     var get = window.SHOP && window.SHOP.httpGetJson;
-    if (!get) return Promise.resolve();   // nothing to ask with; let the POST report it
+    if (!get) {
+      // Nothing to ask with. Settle as "assume it is there" and let the POST
+      // report its own failure honestly, rather than leaving the button stuck.
+      probing = false; probed = true; probeFailed = false;
+      return Promise.resolve();
+    }
 
     var done = false;
     return new Promise(function (resolve) {
       var finish = function (failed) {
         if (done) return;
-        done = true; probeFailed = failed; resolve();
+        done = true; probing = false; probed = true; probeFailed = failed; resolve();
       };
       // Never leave the button stuck on "Checking" because a host is slow.
       // Timing out enables it: a slow server is still a server, and the POST
