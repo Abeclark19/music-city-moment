@@ -13,7 +13,9 @@
 window.SITE = {
   name: "Music City Moment",
   kicker: "Nashville, TN",
-  tagline: "Photo magnets and portraits, made at your event while guests wait",
+  // One phrase between *asterisks* glows like neon in the hero headline.
+  // Everywhere else the asterisks are simply stripped.
+  tagline: "Photo magnets and portraits, made *while your guests wait*",
 
   // One sentence for search results and link previews. Worth writing properly.
   description:

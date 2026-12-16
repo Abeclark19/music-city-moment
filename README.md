@@ -110,6 +110,59 @@ pass rather than one reload at a time.
 
 ---
 
+## The look
+
+Broadway after dark. The structure borrows the modern landing-page formula —
+one dark base, one saturated accent, soft radial glow washes, a glass header,
+cards floating on big diffuse shadows with a hairline ring. The palette and
+type are Nashville.
+
+**Four values in `assets/css/site.css` change everything:**
+
+| Token | What it is |
+|---|---|
+| `--neon` `#ff2d78` | Marquee pink. Buttons, links, focus rings, the glowing phrase |
+| `--bulb` `#ffb341` | Bulb amber. The marquee rules, step numbers, list markers |
+| `--bg` `#0b0708` | Brick at night |
+| `--ink` `#f7f0ea` | Body text |
+
+**This design commits to dark.** There is no light palette, because a
+neon-sign look rendered on white is a different design wearing the same markup.
+`color-scheme: dark` is declared so native form controls, scrollbars and
+autofill follow — that is the part that actually breaks when a dark site
+pretends it has not chosen. A forced-higher-contrast preference is honoured by
+lifting the secondary text rather than ignored.
+
+**The marquee bulbs are CSS**, not an image — a repeating radial gradient with
+a drop shadow. Nothing to load, nothing to go missing, and they recolour with
+`--bulb`.
+
+### One glowing phrase in the headline
+
+The hero headline comes from `tagline` in `data/site.js`, so it stays editable
+without opening a page. Wrap one phrase in asterisks and it glows:
+
+```js
+tagline: "Photo magnets and portraits, made *while your guests wait*",
+```
+
+The value is escaped first and only the markers become markup, so the data file
+still cannot inject HTML. Everywhere the same string is used plainly — the
+footer, the meta description — the markers are stripped rather than shown.
+
+### Fonts are self-hosted
+
+`assets/fonts/` holds two variable fonts: **Oswald** for the condensed signage
+headings and **Inter** for body text. 72KB for both, because one variable file
+covers the whole weight range.
+
+They are not loaded from Google. Doing that reports every visitor's IP to a
+third party on every page view, and a commercial site has no business doing
+that quietly. Both faces are open-licensed, declared `font-display: swap`, and
+have real fallback stacks so nothing is unreadable while they load.
+
+---
+
 ## Pages
 
 | File | What it is |

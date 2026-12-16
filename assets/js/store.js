@@ -422,12 +422,27 @@
       if (!val) { if (el.hasAttribute("data-site-optional")) (el.closest("li") || el).hidden = true; return; }
       if (el.tagName === "A" && key === "email") el.href = "mailto:" + val;
       else if (el.tagName === "A" && key === "phone") el.href = "tel:" + String(val).replace(/[^+\d]/g, "");
-      el.textContent = val;
+
+      // data-site-neon lets ONE phrase in a data string glow, written as
+      // *asterisks* in data/site.js. The value is escaped first and only the
+      // markers are turned into markup, so the data file still cannot inject
+      // HTML -- the headline stays editable without opening a page.
+      if (el.hasAttribute("data-site-neon")) {
+        el.innerHTML = esc(val).replace(/\*([^*]+)\*/g, '<span class="neon">$1</span>');
+      } else {
+        // The same string is also used plainly -- in the footer, in the meta
+        // description -- so the markers are stripped rather than shown. Only
+        // PAIRED markers are removed, so a stray asterisk in real copy still
+        // survives as an asterisk.
+        el.textContent = String(val).replace(/\*([^*]+)\*/g, "$1");
+      }
     });
 
     if (SITE.name) document.title = document.title.replace(/\{\{name\}\}/g, SITE.name);
     var md = document.querySelector('meta[name="description"]');
-    if (md && SITE.description) md.setAttribute("content", SITE.description);
+    if (md && SITE.description) {
+      md.setAttribute("content", String(SITE.description).replace(/\*([^*]+)\*/g, "$1"));
+    }
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-book]"), function (a) {
       a.href = SITE.booking_url || "book.html";
