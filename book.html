@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tell us your date and we will come back to you.">
+<title>{{name}} — check your date</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="placeholder-banner" id="placeholder-banner" hidden></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-site="name">Music City Moment</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="packages.html">Packages</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart<span class="cart-count" hidden>0</span></a>
+      <a class="btn primary" data-book href="book.html">Check your date</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap" id="data-problems" hidden></div>
+
+  <section class="hero wrap" style="padding-bottom:8px">
+    <p class="eyebrow">Bookings</p>
+    <h1>Check your date</h1>
+    <p class="lede">
+      Replace this with how quickly you reply and what happens next. A date and a reply time are
+      the only two things a couple is looking for on this page.
+    </p>
+  </section>
+
+  <section class="wrap section" style="padding-top:16px">
+    <div class="split">
+      <form class="panel" id="enquiry" novalidate>
+        <h2 style="margin-top:0">Tell us about the event</h2>
+        <p class="meta" id="enquiry-note"></p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f_name">Your name</label>
+            <input id="f_name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f_email">Email</label>
+            <input id="f_email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f_phone">Phone <span class="hint">(optional)</span></label>
+            <input id="f_phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="f_date">Event date</label>
+            <input id="f_date" name="date" type="date" required>
+            <span class="hint">Past dates are not accepted.</span>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f_type">Type of event</label>
+            <select id="f_type" name="type">
+              <option value="">Choose one</option>
+              <option>Wedding</option>
+              <option>Party or birthday</option>
+              <option>Corporate or expo</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f_guests">Roughly how many guests</label>
+            <input id="f_guests" name="guests" type="text" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f_venue">Venue or area</label>
+          <input id="f_venue" name="venue" type="text">
+        </div>
+        <div class="field">
+          <label for="f_package">Package</label>
+          <select id="f_package" name="package"></select>
+        </div>
+        <div class="field">
+          <label for="f_message">Anything else we should know</label>
+          <textarea id="f_message" name="message"></textarea>
+        </div>
+
+        <button class="btn primary" type="submit" style="width:100%">Send enquiry</button>
+        <div id="enquiry-result" hidden></div>
+      </form>
+
+      <aside>
+        <div class="panel">
+          <h3 style="margin-top:0">Directly</h3>
+          <ul class="feature-list">
+            <li><a data-site="email" data-site-optional href="#"></a></li>
+            <li><a data-site="phone" data-site-optional href="#"></a></li>
+          </ul>
+          <p class="meta" style="margin-bottom:0">
+            Anything published here gets scraped eventually. A dedicated inbox is easier to
+            filter than a personal one.
+          </p>
+        </div>
+        <div class="panel" style="margin-top:22px">
+          <h3 style="margin-top:0">Before you write</h3>
+          <p class="meta" style="margin:0">
+            Replace this with the two or three things you always end up asking for. Asking here
+            saves a round trip.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <strong data-site="name">Music City Moment</strong>
+      <div class="meta" data-site="tagline"></div>
+      <div class="meta" style="margin-top:10px" data-site="kicker"></div>
+    </div>
+    <ul>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="book.html">Check your date</a></li>
+    </ul>
+    <ul>
+      <li><a data-site="email" data-site-optional href="#"></a></li>
+      <li><a data-site="phone" data-site-optional href="#"></a></li>
+      <li class="meta">&copy; <span id="year"></span> <span data-site="name">Music City Moment</span></li>
+    </ul>
+  </div>
+</footer>
+
+<div id="toast" hidden role="status" aria-live="polite"
+     style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;
+            background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;
+            font-size:.92rem;box-shadow:var(--shadow);max-width:calc(100vw - 40px)"></div>
+
+<script src="data/site.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* ============================================================================
+   Checkout — the Pay button on the cart page.
+   ============================================================================
+   Loaded only on cart.html, after store.js.
+
+   WHAT THIS SENDS: { items: [{ id, qty }] }. That is the whole request. No
+   price, no subtotal, no total. The Worker looks up every amount itself.
+
+   This is not belt-and-braces. Anyone can open dev tools and change a number
+   before it is sent. If the server trusted it, the charge would be whatever
+   the buyer typed, and the order would look entirely normal in Stripe. The
+   browser is not allowed an opinion about money.
+   ========================================================================= */
+
+(function () {
+  "use strict";
+
+  var SITE = window.SITE || {};
+  var endpoint = (SITE.checkout && SITE.checkout.endpoint) || "";
+
+  function host() { return document.getElementById("checkout-host"); }
+
+  function render() {
+    var el = host();
+    if (!el) return;
+
+    // No endpoint means no checkout. Say so plainly: a Pay button that fails
+    // when pressed is worse than one that is honestly switched off.
+    if (!endpoint) {
+      el.innerHTML =
+        '<button class="btn" style="width:100%" disabled>Checkout not connected</button>' +
+        '<div class="notice" style="margin-bottom:0"><strong>The shop cannot take payment yet.</strong>' +
+        "No checkout endpoint is set in <code>data/site.js</code>. Deploy the Worker in " +
+        "<code>worker/</code> and paste its URL there. Until then, nobody can be charged — " +
+        "which is the right behaviour for an unfinished shop." +
+        (SITE.email
+          ? ' To order in the meantime, write to <a href="mailto:' + SITE.email + '">' + SITE.email + "</a>."
+          : "") +
+        "</div>";
+      return;
+    }
+
+    el.innerHTML =
+      '<button class="btn primary" style="width:100%" id="pay">Go to payment</button>' +
+      '<div id="pay-result"></div>';
+
+    document.getElementById("pay").addEventListener("click", pay);
+  }
+
+  function pay() {
+    var btn = document.getElementById("pay");
+    var out = document.getElementById("pay-result");
+    var shop = window.SHOP;
+    if (!shop) return;
+
+    var lines = shop.cartLines().lines;
+    if (!lines.length) return;
+
+    btn.disabled = true;
+    btn.textContent = "Taking you to payment…";
+    out.innerHTML = "";
+
+    fetch(endpoint.replace(/\/+$/, "") + "/checkout", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      // Ids and quantities only. See the note at the top of this file.
+      body: JSON.stringify({
+        items: lines.map(function (l) { return { id: l.product.id, qty: l.qty }; }),
+      }),
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          return { ok: r.ok, status: r.status, data: d };
+        });
+      })
+      .then(function (res) {
+        if (res.ok && res.data.url) { location.href = res.data.url; return; }
+
+        // Show the server's reason when it gave one: "shipping is not
+        // configured" and "that item is sold out" are both things the customer
+        // or the owner can act on. A generic failure helps nobody.
+        var msg = res.data && res.data.error
+          ? res.data.error
+          : "The payment page could not be opened (error " + res.status + ").";
+        out.innerHTML = '<div class="notice bad" style="margin-bottom:0"><strong>Checkout did not start.</strong>' +
+          msg + " Nothing has been charged." +
+          (window.SITE.email
+            ? ' If this keeps happening, write to <a href="mailto:' + window.SITE.email + '">' +
+              window.SITE.email + "</a>."
+            : "") +
+          "</div>";
+      })
+      .catch(function () {
+        out.innerHTML = '<div class="notice bad" style="margin-bottom:0"><strong>Could not reach the payment service.</strong>' +
+          " Nothing has been charged. Check your connection and try again." +
+          (window.SITE.email
+            ? ' Or write to <a href="mailto:' + window.SITE.email + '">' + window.SITE.email + "</a>."
+            : "") +
+          "</div>";
+      })
+      .then(function () {
+        var b = document.getElementById("pay");
+        if (b) { b.disabled = false; b.textContent = "Go to payment"; }
+      });
+  }
+
+  /* --- wiring ------------------------------------------------------------
+     Readiness is checked, not just awaited. Relying on the shop:ready event
+     alone is a race: if this file finishes loading after store.js has already
+     fired it, the listener is registered too late and nothing ever renders --
+     no Pay button, no explanation, no error. That is a total, silent failure,
+     and it showed up the moment the pages were driven by a test harness that
+     loads scripts in a different order from a browser.
+
+     So: render now if the shop is already up, and listen for the event if it
+     is not. Either way the button appears exactly once.
+     --------------------------------------------------------------------- */
+
+  // The cart redraws itself whenever a quantity changes, which replaces the
+  // host element, so the button is rebuilt each time rather than once.
+  document.addEventListener("cart:drawn", render);
+  if (window.SHOP) render();
+  else document.addEventListener("shop:ready", render, { once: true });
+})();

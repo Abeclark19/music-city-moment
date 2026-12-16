@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Placeholder description. Replace in data/site.js and in this tag.">
+<title>{{name}} — photo magnets and portraits at your event</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="placeholder-banner" id="placeholder-banner" hidden></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-site="name">Music City Moment</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="packages.html">Packages</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart<span class="cart-count" hidden>0</span></a>
+      <a class="btn primary" data-book href="book.html">Check your date</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap" id="data-problems" hidden></div>
+
+  <section class="hero wrap">
+    <p class="eyebrow" data-site="kicker">Nashville, TN</p>
+    <h1 data-site="tagline">Photo magnets and portraits, made at your event while guests wait</h1>
+    <p class="lede">
+      Replace this paragraph with two or three sentences: what happens at the event, how long a
+      guest waits, and what they walk away holding. That last part is what people remember and
+      what gets you booked again.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" data-book href="book.html">Check your date</a>
+      <a class="btn" href="gallery.html">See the work</a>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="pkg-h">
+    <div class="section-head">
+      <h2 id="pkg-h">Packages</h2>
+      <a class="meta" href="packages.html">All the detail &rarr;</a>
+    </div>
+    <ul class="grid" id="package-cards"></ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="how-h">
+    <div class="section-head"><h2 id="how-h">How it works on the day</h2></div>
+    <ol class="steps">
+      <li><h3>We set up</h3><p>Replace with how much space and power you need, and how long setup takes. Venues ask this first.</p></li>
+      <li><h3>Guests get photographed</h3><p>Replace with how it actually runs during the event, and how long a guest waits.</p></li>
+      <li><h3>They take it home</h3><p>Replace with what they leave with, and what you send the couple or the company afterwards.</p></li>
+    </ol>
+  </section>
+
+  <section class="section wrap">
+    <div class="split">
+      <div>
+        <h2 style="margin-top:0">Where we cover</h2>
+        <p class="lede" data-site="service_area"></p>
+        <p>
+          Replace this with anything else a planner needs: how far ahead to book, whether you hold
+          dates without a deposit, and what happens if the event is outdoors and it rains.
+        </p>
+        <a class="btn primary" data-book href="book.html">Check your date</a>
+      </div>
+      <div class="panel">
+        <h3>Asked often</h3>
+        <div class="faq">
+          <p class="meta" style="margin:0">
+            Replace this box with three or four real questions and answers. The ones worth
+            answering are the awkward ones: deposits, cancellations, and what happens if the
+            printer jams halfway through a wedding.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <strong data-site="name">Music City Moment</strong>
+      <div class="meta" data-site="tagline"></div>
+      <div class="meta" style="margin-top:10px" data-site="kicker"></div>
+    </div>
+    <ul>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="book.html">Check your date</a></li>
+    </ul>
+    <ul>
+      <li><a data-site="email" data-site-optional href="#"></a></li>
+      <li><a data-site="phone" data-site-optional href="#"></a></li>
+      <li class="meta">&copy; <span id="year"></span> <span data-site="name">Music City Moment</span></li>
+    </ul>
+  </div>
+</footer>
+
+<div id="toast" hidden role="status" aria-live="polite"
+     style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;
+            background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;
+            font-size:.92rem;box-shadow:var(--shadow);max-width:calc(100vw - 40px)"></div>
+
+<script src="data/site.js"></script>
+<script src="assets/js/store.js"></script>
+
+</body>
+</html>

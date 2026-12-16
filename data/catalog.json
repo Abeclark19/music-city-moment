@@ -1,0 +1,119 @@
+{
+  "_comment": [
+    "SINGLE SOURCE OF TRUTH FOR PRICES. The website reads this file and so does",
+    "the checkout Worker. There is deliberately no second copy: a shop whose",
+    "page and whose server disagree about a price charges people the wrong",
+    "amount, and that is not a bug you find in testing, it is one a customer",
+    "finds on their statement.",
+    "",
+    "ALL MONEY IS IN WHOLE CENTS. $24.00 is 2400, not 24 and not 24.00.",
+    "Browsers cannot represent 16.50 exactly. Integers do not drift.",
+    "",
+    "null means 'not set', and prints as 'Price on request' or disables",
+    "checkout with a reason. It never prints $0.00. Unknown is not zero."
+  ],
+
+  "currency": "USD",
+  "currency_symbol": "$",
+
+  "shipping": {
+    "_comment": [
+      "mode must be one of: \"pickup\", \"flat\", \"free_over\".",
+      "Left null, the Worker REFUSES to create a checkout and says why, rather",
+      "than quietly charging a customer nothing for postage. Set it before you",
+      "take a single order.",
+      "  pickup     - handed over at the event, nothing posted",
+      "  flat       - flat_cents on every order",
+      "  free_over  - flat_cents, waived above free_over_cents"
+    ],
+    "mode": null,
+    "flat_cents": null,
+    "free_over_cents": null
+  },
+
+  "packages": [
+    {
+      "id": "placeholder-wedding",
+      "name": "Placeholder Wedding Package",
+      "event_types": ["wedding"],
+      "duration_hours": 3,
+      "from_cents": null,
+      "headline": "One line a couple reads before deciding to enquire.",
+      "description": "Replace this with what the couple actually gets on the day: how many magnets, how long you are there, how it runs during the reception, and what they are left with afterwards.",
+      "includes": [
+        "Replace each of these with something true",
+        "Say how many prints are included",
+        "Say how long you are on site",
+        "Say what the guest actually walks away holding"
+      ],
+      "not_included": [
+        "Replace with what costs extra, stated plainly"
+      ]
+    },
+    {
+      "id": "placeholder-party",
+      "name": "Placeholder Party Package",
+      "event_types": ["party", "birthday"],
+      "duration_hours": 2,
+      "from_cents": null,
+      "headline": "A second placeholder so the page shows more than one option.",
+      "description": "Replace this with the real description. Delete this whole block if you only offer one package.",
+      "includes": [
+        "Replace each of these with something true",
+        "Two to five lines is plenty"
+      ],
+      "not_included": []
+    },
+    {
+      "id": "placeholder-corporate",
+      "name": "Placeholder Corporate Package",
+      "event_types": ["corporate", "expo"],
+      "duration_hours": 4,
+      "from_cents": null,
+      "headline": "For trade shows, expos and company events.",
+      "description": "Replace this with the real description. Corporate buyers ask different questions from couples: branding on the magnet, invoicing terms, and certificates of insurance. Answer those here.",
+      "includes": [
+        "Replace each of these with something true",
+        "Say whether their logo can go on the magnet",
+        "Say how many you can produce per hour"
+      ],
+      "not_included": []
+    }
+  ],
+
+  "products": [
+    {
+      "id": "placeholder-magnet-set",
+      "name": "Placeholder Magnet Set",
+      "category": "magnets",
+      "blurb": "Replace with one line about what this is.",
+      "description": "Replace this with the real description: size, finish, how many in the set, and how long it takes to make.",
+      "price_cents": 2400,
+      "stock": null,
+      "max_per_order": 10,
+      "photos": []
+    },
+    {
+      "id": "placeholder-portrait-print",
+      "name": "Placeholder Portrait Print",
+      "category": "portraits",
+      "blurb": "Replace with one line about what this is.",
+      "description": "Replace this with the real description: size, paper, whether it is framed, and the turnaround.",
+      "price_cents": 4800,
+      "stock": 6,
+      "max_per_order": 3,
+      "photos": []
+    },
+    {
+      "id": "placeholder-gift-card",
+      "name": "Placeholder Gift Voucher",
+      "category": "gifts",
+      "blurb": "Replace with one line about what this is.",
+      "description": "Replace this with the real description, including how it is delivered and when it expires.",
+      "price_cents": 10000,
+      "stock": null,
+      "max_per_order": 5,
+      "photos": []
+    }
+  ]
+}
