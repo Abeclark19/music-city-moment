@@ -1,22 +1,22 @@
 /* ============================================================================
-   Music City Moment — Broadway after dark.
+   Music City Moment — black, gold and white.
    ============================================================================
-   The visual language is borrowed from the modern landing-page look: one dark
-   base, one saturated accent, soft radial glow washes, a glass header, and
-   cards that sit on big diffuse shadows with a hairline ring. The palette and
-   the type are Nashville: warm blacks like brick at night, neon pink and bulb
-   amber off the Broadway signs, and a condensed face that reads like signage.
+   White page, black type, gold accents. Black carries the frame -- header,
+   footer and the closing panel on every page -- so all three colours run
+   through the whole site rather than gold being a garnish on white.
 
-   THIS DESIGN COMMITS TO DARK. There is no light palette, because a neon-sign
-   aesthetic rendered on white is a different design wearing the same markup.
-   `color-scheme: dark` is declared so native form controls, scrollbars and
-   autofill follow, which is the part that actually breaks when a dark site
-   pretends it has not chosen.
+   ONE RULE ABOUT GOLD, checked with numbers rather than by eye:
+     --gold       #d4af37  metallic gold. 9.4:1 on black, but only 2.1:1 on
+                           white, so on white it is for FILLS, borders and
+                           rules -- never for text.
+     --gold-deep  #7a5c0e  the gold used for text and links on white. Passes
+                           WCAG AA on white and on the pale gold tint.
+   Anything that needs to read as gold text on a white surface uses the deep
+   one. Getting this wrong is how a gold-and-white site ends up elegant and
+   illegible.
 
-   Fonts are SELF-HOSTED from assets/fonts/. Loading them from Google would
-   report every visitor's IP to a third party on every page view, and a
-   commercial site has no business doing that quietly. Each is one variable
-   file covering the whole weight range: 72KB for both.
+   Fonts are self-hosted from assets/fonts/ -- loading them from Google would
+   report every visitor's IP to a third party on every page view.
    ========================================================================= */
 
 @font-face {
@@ -35,37 +35,38 @@
 }
 
 :root {
-  /* --- BRAND: the neon ---------------------------------------------------- */
-  --neon:          #ff2d78;   /* marquee pink: buttons, links, focus         */
-  --neon-ink:      #11060a;   /* text on top of the neon                     */
-  --bulb:          #ffb341;   /* bulb amber: the marquee lights, accents     */
-  --cool:          #35d6ff;   /* one cool note, used sparingly               */
+  /* --- BRAND --------------------------------------------------------------- */
+  --gold:          #d4af37;   /* fills, rules, borders; text only on black   */
+  --gold-deep:     #7a5c0e;   /* gold TEXT and links on white                */
+  --gold-soft:     #f8f2e0;   /* pale tint for hovers and highlights         */
+  --black:         #0b0b0b;   /* header, footer, closing panels, buttons     */
 
-  /* --- the dark ----------------------------------------------------------- */
-  --bg:            #0b0708;   /* brick at night                              */
-  --surface:       #16100f;
-  --surface-2:     #201817;
-  --ink:           #f7f0ea;
-  --ink-2:         #bcaca4;
-  --ink-3:         #8d7d76;
-  --line:          rgba(255, 236, 224, .10);
-  --line-strong:   rgba(255, 236, 224, .20);
+  /* --- the page ------------------------------------------------------------ */
+  --bg:            #ffffff;
+  --surface:       #ffffff;
+  --surface-2:     #faf8f3;
+  --ink:           #111111;
+  --ink-2:         #4a4a4a;
+  --ink-3:         #6b6b6b;
+  --line:          #e7e1d3;
+  --line-strong:   #cfc6b0;
 
-  --good:          #52d6a0;
-  --warn:          #ffb341;
-  --bad:           #ff6b5a;
+  /* on black */
+  --on-black:      #ffffff;
+  --on-black-2:    #bdbdbd;
 
-  --radius:        18px;
-  --radius-sm:     11px;
-  --radius-lg:     26px;
+  --good:          #1f7a4d;
+  --warn:          #8a5a00;
+  --bad:           #b3261e;
 
-  /* Big, diffuse, plus a hairline ring. The ring is what stops a dark card
-     dissolving into a dark page; the shadow is what lifts it off. */
-  --shadow:        0 1px 0 rgba(255,255,255,.04) inset,
-                   0 0 0 1px var(--line),
-                   0 28px 70px rgba(0, 0, 0, .55);
-  --glow-neon:     0 0 24px rgba(255, 45, 120, .35);
-  --glow-bulb:     0 0 18px rgba(255, 179, 65, .45);
+  --radius:        16px;
+  --radius-sm:     10px;
+  --radius-lg:     24px;
+
+  --shadow:        0 0 0 1px var(--line),
+                   0 18px 44px rgba(17, 17, 17, .08);
+  --shadow-lift:   0 0 0 1px var(--line-strong),
+                   0 26px 60px rgba(17, 17, 17, .12);
 
   --maxw:          1140px;
   --font: "Inter Variable", ui-sans-serif, -apple-system, BlinkMacSystemFont,
@@ -74,16 +75,17 @@
           Impact, ui-sans-serif, system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-/* Some people force more contrast at the OS level. Honour it by lifting the
-   secondary text rather than ignoring the request. */
+/* A forced higher-contrast preference darkens the secondary text and the
+   rules rather than being ignored. */
 @media (prefers-contrast: more) {
   :root {
-    --ink-2: #ded2cb;
-    --ink-3: #b6a79f;
-    --line: rgba(255, 236, 224, .22);
+    --ink-2: #2b2b2b;
+    --ink-3: #444444;
+    --line:  #b9ae95;
+    --gold-deep: #5c4508;
   }
 }
 
@@ -103,31 +105,21 @@ body {
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
-  /* The sign-spill: two low-alpha washes sitting behind everything, fixed so
-     they do not scroll with the content. */
-  background-image:
-    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(255, 45, 120, .16), transparent 70%),
-    radial-gradient(ellipse 70% 45% at 85% 0%, rgba(255, 179, 65, .12), transparent 70%);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
 }
 
 img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
 
-/* The focus ring is a glow, matching the rest of the design, but it is still a
-   ring: removing visible focus is the fastest way to make a site unusable by
-   keyboard. */
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--neon);
+  outline: 2px solid var(--gold-deep);
   outline-offset: 2px;
   border-radius: 6px;
-  box-shadow: 0 0 0 5px rgba(255, 45, 120, .22);
+  box-shadow: 0 0 0 5px rgba(212, 175, 55, .35);
 }
 
 .skip {
   position: absolute; left: -9999px; top: 0;
-  background: var(--neon); color: var(--neon-ink);
+  background: var(--black); color: var(--gold);
   padding: 10px 16px; z-index: 100; border-radius: 0 0 var(--radius-sm) 0;
   font-weight: 600;
 }
@@ -136,71 +128,69 @@ img { max-width: 100%; display: block; }
 /* Side gutter set once, here, so no page can lose it. */
 .wrap { max-width: var(--maxw); margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 
-/* --- type ------------------------------------------------------------------ */
+/* --- type ---------------------------------------------------------------- */
 
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: .005em;
   text-transform: uppercase;
+  color: var(--ink);
 }
 h1 { font-size: clamp(2.6rem, 8vw, 5rem); margin: 0 0 18px; }
 h2 { font-size: clamp(1.8rem, 4.4vw, 2.9rem); }
 h3 { font-size: 1.25rem; letter-spacing: .02em; }
 
-/* The neon word. Layered shadows read as a glowing tube rather than a blur. */
-.neon {
-  color: var(--neon);
-  text-shadow:
-    0 0 6px rgba(255, 45, 120, .9),
-    0 0 22px rgba(255, 45, 120, .55),
-    0 0 48px rgba(255, 45, 120, .30);
+/* The accent phrase. Kept under its old class names so the markup and the
+   *asterisk* convention in data/site.js need no change. On white it is the
+   deep gold with a bright gold underline; on black it is the bright gold. */
+.neon, .neon-bulb {
+  color: var(--gold-deep);
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 100% .12em;
+  background-position: 0 92%;
+  background-repeat: no-repeat;
+  padding-bottom: .02em;
 }
-.neon-bulb {
-  color: var(--bulb);
-  text-shadow:
-    0 0 6px rgba(255, 179, 65, .9),
-    0 0 22px rgba(255, 179, 65, .5),
-    0 0 48px rgba(255, 179, 65, .25);
-}
+.spotlight .neon, .spotlight .neon-bulb,
+.site-head .neon, .site-foot .neon { color: var(--gold); background-image: none; }
 
-a { color: var(--neon); text-underline-offset: 3px; }
+a { color: var(--gold-deep); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
 .meta { color: var(--ink-3); font-size: .9rem; }
 .lede { font-size: 1.16rem; color: var(--ink-2); max-width: 60ch; }
 
 .eyebrow {
   font-family: var(--font);
   font-size: .76rem; letter-spacing: .18em; text-transform: uppercase;
-  color: var(--bulb); font-weight: 600; margin: 0 0 14px;
+  color: var(--gold-deep); font-weight: 700; margin: 0 0 14px;
 }
+.spotlight .eyebrow { color: var(--gold); }
 
 /* --- the marquee bulb rule --------------------------------------------------
-   A row of glowing bulbs, drawn entirely in CSS so there is no image to load
-   and nothing to go missing. Used as a divider and under the hero.
-   -------------------------------------------------------------------------- */
+   A row of gold bulbs, drawn in CSS: nothing to load, nothing to go missing.
+   ------------------------------------------------------------------------ */
 
 .bulbs {
   height: 10px;
-  background-image: radial-gradient(circle at center, var(--bulb) 0 2.5px, transparent 3px);
+  background-image: radial-gradient(circle at center, var(--gold) 0 2.5px, transparent 3px);
   background-size: 26px 10px;
   background-repeat: repeat-x;
   background-position: center;
-  filter: drop-shadow(0 0 5px rgba(255, 179, 65, .75));
-  opacity: .9;
 }
-.bulbs.dim { opacity: .45; filter: drop-shadow(0 0 3px rgba(255, 179, 65, .4)); }
+.bulbs.dim { background-color: var(--black); height: 12px; }
 
-/* --- header ------------------------------------------------------------------ */
+/* --- header: black --------------------------------------------------------- */
 
 .site-head {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 30;
-  background: rgba(11, 7, 8, .72);
+  background: rgba(11, 11, 11, .94);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(212, 175, 55, .35);
 }
 .site-head .wrap {
   display: flex; align-items: center; justify-content: space-between;
@@ -208,81 +198,93 @@ a { color: var(--neon); text-underline-offset: 3px; }
 }
 .brand {
   font-family: var(--font-display);
-  font-size: 1.32rem; font-weight: 600; letter-spacing: .04em;
-  text-transform: uppercase; color: var(--ink); text-decoration: none;
+  font-size: 1.32rem; font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--on-black); text-decoration: none;
   display: inline-flex; align-items: center; gap: 10px;
 }
 .brand::before {
-  content: ""; width: 9px; height: 9px; border-radius: 50%;
-  background: var(--neon); box-shadow: var(--glow-neon); flex: none;
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gold); flex: none;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, .25);
 }
+.brand:hover { color: var(--gold); }
 .nav { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
 .nav a {
-  color: var(--ink-2); text-decoration: none; padding: 8px 12px;
-  border-radius: 9px; font-size: .93rem; font-weight: 500;
-  letter-spacing: .02em;
+  color: var(--on-black-2); text-decoration: none; padding: 8px 12px;
+  border-radius: 9px; font-size: .93rem; font-weight: 500; letter-spacing: .02em;
 }
-.nav a:hover { background: var(--surface-2); color: var(--ink); }
-.nav a[aria-current="page"] { color: var(--ink); background: var(--surface-2); }
+.nav a:hover { color: var(--on-black); background: rgba(255, 255, 255, .07); }
+.nav a[aria-current="page"] { color: var(--gold); }
 .nav a[aria-current="page"]::after {
   content: ""; display: block; height: 2px; margin-top: 5px;
-  background: var(--neon); box-shadow: var(--glow-neon); border-radius: 2px;
+  background: var(--gold); border-radius: 2px;
 }
-.nav a.btn { color: var(--neon-ink); }
+.nav a.btn, .nav a.btn:hover { color: var(--black); }
 .cart-count {
   display: inline-grid; place-items: center; min-width: 20px; height: 20px;
   padding: 0 6px; margin-left: 7px; border-radius: 999px;
-  background: var(--neon); color: var(--neon-ink);
-  font-size: .72rem; font-weight: 700; box-shadow: var(--glow-neon);
+  background: var(--gold); color: var(--black);
+  font-size: .72rem; font-weight: 700;
 }
 
-/* --- footer -------------------------------------------------------------------- */
+/* --- footer: black ---------------------------------------------------------- */
 
 .site-foot {
-  border-top: 1px solid var(--line); margin-top: 90px; padding: 44px 0 56px;
-  background: rgba(22, 16, 15, .6); font-size: .93rem;
+  margin-top: 90px; padding: 46px 0 58px;
+  background: var(--black); color: var(--on-black-2); font-size: .93rem;
+  border-top: 3px solid var(--gold);
 }
 .site-foot .wrap { display: flex; gap: 34px; flex-wrap: wrap; justify-content: space-between; }
 .site-foot ul { list-style: none; margin: 0; padding: 0; }
 .site-foot li { margin-bottom: 7px; }
-.site-foot a { color: var(--ink-2); text-decoration: none; }
-.site-foot a:hover { color: var(--neon); text-decoration: underline; }
+.site-foot a { color: var(--on-black-2); text-decoration: none; }
+.site-foot a:hover { color: var(--gold); text-decoration: underline; }
 .site-foot strong { font-family: var(--font-display); font-size: 1.15rem;
-                    letter-spacing: .04em; text-transform: uppercase; }
+                    letter-spacing: .05em; text-transform: uppercase; color: var(--gold); }
+.site-foot .meta { color: #9a9a9a; }
 
-/* --- buttons ---------------------------------------------------------------------- */
+/* --- buttons --------------------------------------------------------------- */
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   padding: 13px 24px; border-radius: 999px;
-  border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink);
+  border: 1.5px solid var(--black); background: var(--surface); color: var(--ink);
   font: inherit; font-size: .95rem; font-weight: 600; letter-spacing: .02em;
   text-decoration: none; cursor: pointer;
-  transition: transform .14s ease, background .16s ease, box-shadow .16s ease;
+  transition: transform .14s ease, background .16s ease, color .16s ease, box-shadow .16s ease;
 }
-.btn:hover { background: #2a201e; transform: translateY(-1px); }
+.btn:hover { background: var(--black); color: var(--gold); transform: translateY(-1px); }
 .btn.primary {
-  background: var(--neon); border-color: transparent; color: var(--neon-ink);
-  box-shadow: var(--glow-neon);
+  background: var(--gold); border-color: var(--gold); color: var(--black);
+  box-shadow: 0 8px 22px rgba(212, 175, 55, .35);
 }
-.btn.primary:hover { filter: brightness(1.07); box-shadow: 0 0 34px rgba(255, 45, 120, .5); }
+.btn.primary:hover { background: var(--black); border-color: var(--black); color: var(--gold); }
 .btn[disabled], .btn[aria-disabled="true"] {
-  opacity: .45; cursor: not-allowed; pointer-events: none; box-shadow: none;
-  transform: none;
+  opacity: .45; cursor: not-allowed; pointer-events: none; box-shadow: none; transform: none;
 }
 .btn.small { padding: 9px 16px; font-size: .88rem; }
 
-/* --- hero ------------------------------------------------------------------------- */
+/* Outline buttons sitting on black need the inverse. */
+.spotlight .btn:not(.primary) {
+  background: transparent; color: var(--on-black); border-color: rgba(255, 255, 255, .55);
+}
+.spotlight .btn:not(.primary):hover { background: var(--on-black); color: var(--black); }
 
-.hero { padding: 88px 0 44px; position: relative; }
+/* --- hero ------------------------------------------------------------------- */
+
+.hero { padding: 84px 0 44px; position: relative; }
 .hero h1 { max-width: 15ch; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; align-items: center; }
 
-/* --- sections ----------------------------------------------------------------------- */
+/* --- sections ----------------------------------------------------------------- */
 
 .section { padding: 56px 0; }
 .section-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
 .section-head h2 { margin: 0; }
+.section-head h2::after {
+  content: ""; display: block; width: 56px; height: 3px; margin-top: 12px;
+  background: var(--gold); border-radius: 2px;
+}
 
 .split { display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start; }
 @media (min-width: 880px) { .split { grid-template-columns: 1.08fr .92fr; } }
@@ -291,20 +293,19 @@ a { color: var(--neon); text-underline-offset: 3px; }
         grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); }
 
 .card {
-  background: var(--surface); border: 0; border-radius: var(--radius);
+  background: var(--surface); border-radius: var(--radius);
   overflow: hidden; display: flex; flex-direction: column;
   box-shadow: var(--shadow);
+  border-top: 3px solid var(--gold);
   transition: transform .16s ease, box-shadow .16s ease;
 }
-.card:hover { transform: translateY(-3px);
-  box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 0 0 1px var(--line-strong),
-              0 34px 80px rgba(0,0,0,.62); }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
 .card .thumb { aspect-ratio: 1 / 1; background: var(--surface-2); }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .card .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .card h3 { margin: 0; }
 .card h3 a { color: var(--ink); text-decoration: none; }
-.card h3 a:hover { color: var(--neon); }
+.card h3 a:hover { color: var(--gold-deep); }
 .card p { margin: 0; color: var(--ink-2); }
 .card .foot { margin-top: auto; padding-top: 14px; display: flex;
               align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -315,24 +316,27 @@ a { color: var(--neon); text-underline-offset: 3px; }
 }
 .panel h3 { margin-top: 0; }
 
-/* The one loud block per page: a glowing slab for the closing call to action. */
+/* The closing call to action on every page: a black slab with gold. */
 .spotlight {
   position: relative; overflow: hidden;
-  border-radius: var(--radius-lg); padding: 48px 28px;
+  border-radius: var(--radius-lg); padding: 52px 28px;
   background:
-    radial-gradient(ellipse 70% 120% at 50% 0%, rgba(255, 45, 120, .22), transparent 70%),
-    var(--surface);
-  box-shadow: var(--shadow);
+    radial-gradient(ellipse 70% 120% at 50% 0%, rgba(212, 175, 55, .22), transparent 70%),
+    var(--black);
+  color: var(--on-black);
   text-align: center;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, .45), 0 28px 70px rgba(17, 17, 17, .25);
 }
-.spotlight h2 { margin-top: 0; }
-.spotlight .lede { margin-left: auto; margin-right: auto; }
+.spotlight h1, .spotlight h2, .spotlight h3 { margin-top: 0; color: var(--on-black); }
+.spotlight .lede, .spotlight p { color: var(--on-black-2); margin-left: auto; margin-right: auto; }
+.spotlight .meta { color: #a9a9a9; }
+.spotlight a:not(.btn) { color: var(--gold); }
 
-.price { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .02em; }
+.price { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .02em; color: var(--ink); }
 .price small { font-family: var(--font); font-size: .8rem; color: var(--ink-3);
                letter-spacing: 0; text-transform: none; }
 
-/* --- numbered steps -------------------------------------------------------------------- */
+/* --- numbered steps ------------------------------------------------------------ */
 
 .steps { list-style: none; counter-reset: step; margin: 0; padding: 0;
          display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(236px, 1fr)); }
@@ -343,10 +347,9 @@ a { color: var(--neon); text-underline-offset: 3px; }
 .steps > li::before {
   content: counter(step);
   display: grid; place-items: center;
-  width: 38px; height: 38px; border-radius: 50%;
-  background: transparent; color: var(--bulb);
-  border: 1px solid rgba(255, 179, 65, .55);
-  box-shadow: var(--glow-bulb), inset 0 0 12px rgba(255, 179, 65, .18);
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--black); color: var(--gold);
+  border: 2px solid var(--gold);
   font-family: var(--font-display); font-size: 1.05rem; font-weight: 600;
   margin-bottom: 16px;
 }
@@ -356,15 +359,15 @@ a { color: var(--neon); text-underline-offset: 3px; }
 .feature-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
 .feature-list li { padding-left: 26px; position: relative; color: var(--ink-2); }
 .feature-list li::before {
-  content: ""; position: absolute; left: 4px; top: .6em;
+  content: ""; position: absolute; left: 4px; top: .55em;
   width: 9px; height: 9px; border-radius: 50%;
-  background: var(--bulb); box-shadow: 0 0 9px rgba(255, 179, 65, .8);
+  background: var(--gold); box-shadow: 0 0 0 2px var(--black);
 }
 .feature-list.minus li::before {
   background: var(--ink-3); box-shadow: none; border-radius: 2px; height: 3px; top: .85em;
 }
 
-/* --- gallery ------------------------------------------------------------------------------ */
+/* --- gallery --------------------------------------------------------------------- */
 
 .gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
            grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); }
@@ -373,25 +376,25 @@ a { color: var(--neon); text-underline-offset: 3px; }
   background: var(--surface-2); box-shadow: 0 0 0 1px var(--line);
   transition: transform .16s ease, box-shadow .16s ease;
 }
-.gallery li:hover { transform: translateY(-3px) scale(1.012);
-                    box-shadow: 0 0 0 1px var(--line-strong), 0 22px 46px rgba(0,0,0,.5); }
+.gallery li:hover { transform: translateY(-3px);
+                    box-shadow: 0 0 0 2px var(--gold), 0 20px 40px rgba(17,17,17,.14); }
 .gallery img { width: 100%; height: 100%; object-fit: cover; }
 
-/* --- badges ------------------------------------------------------------------------------- */
+/* --- badges ------------------------------------------------------------------------ */
 
 .badges { display: flex; gap: 7px; flex-wrap: wrap; }
 .badge {
   font-family: var(--font); font-size: .71rem; letter-spacing: .1em;
-  text-transform: uppercase; font-weight: 600;
+  text-transform: uppercase; font-weight: 700;
   padding: 4px 11px; border-radius: 999px;
-  background: var(--surface-2); color: var(--ink-2);
-  border: 1px solid var(--line);
+  background: var(--gold-soft); color: var(--gold-deep);
+  border: 1px solid rgba(212, 175, 55, .55);
 }
-.badge.ok  { color: var(--good); border-color: rgba(82, 214, 160, .38); }
-.badge.low { color: var(--bulb); border-color: rgba(255, 179, 65, .45); }
-.badge.out { color: var(--bad);  border-color: rgba(255, 107, 90, .42); }
+.badge.ok  { background: #eaf5ef; color: var(--good); border-color: rgba(31, 122, 77, .3); }
+.badge.low { background: var(--gold-soft); color: var(--warn); border-color: rgba(138, 90, 0, .35); }
+.badge.out { background: #fbeceb; color: var(--bad); border-color: rgba(179, 38, 30, .3); }
 
-/* --- cart -------------------------------------------------------------------------------- */
+/* --- cart -------------------------------------------------------------------------- */
 
 .cart-lines { list-style: none; margin: 0; padding: 0; }
 .cart-lines > li { display: grid; gap: 16px; padding: 20px 0;
@@ -403,11 +406,11 @@ a { color: var(--neon); text-underline-offset: 3px; }
 .cart-lines .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .cart-lines .line-foot { display: flex; align-items: center; gap: 14px;
                           flex-wrap: wrap; margin-top: 10px; }
-.qty { display: inline-flex; align-items: center; border: 1px solid var(--line-strong);
-       border-radius: 999px; overflow: hidden; background: var(--surface-2); }
+.qty { display: inline-flex; align-items: center; border: 1.5px solid var(--black);
+       border-radius: 999px; overflow: hidden; background: var(--surface); }
 .qty button { font: inherit; width: 34px; height: 34px; border: 0; cursor: pointer;
               background: transparent; color: var(--ink); font-size: 1.1rem; line-height: 1; }
-.qty button:hover { background: rgba(255, 45, 120, .18); color: var(--ink); }
+.qty button:hover { background: var(--black); color: var(--gold); }
 .qty span { min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; font-size: .88rem;
             color: var(--ink-3); text-decoration: underline; cursor: pointer; }
@@ -419,50 +422,49 @@ a { color: var(--neon); text-underline-offset: 3px; }
 .totals dd { margin: 0; font-variant-numeric: tabular-nums; }
 .totals .grand dt, .totals .grand dd {
   font-family: var(--font-display); font-size: 1.3rem; letter-spacing: .02em;
-  border-top: 1px solid var(--line); padding-top: 14px; color: var(--ink);
+  border-top: 2px solid var(--gold); padding-top: 14px; color: var(--ink);
 }
 
-/* --- notices ------------------------------------------------------------------------------- */
+/* --- notices ------------------------------------------------------------------------- */
 
 .notice {
   border-radius: var(--radius-sm); padding: 16px 20px; margin: 22px 0; font-size: .94rem;
-  background: var(--surface);
+  background: var(--surface-2);
   box-shadow: 0 0 0 1px var(--line);
-  border-left: 3px solid var(--warn);
+  border-left: 4px solid var(--gold);
   color: var(--ink-2);
 }
 .notice strong { display: block; margin-bottom: 5px; color: var(--ink); }
 .notice ul { margin: 9px 0 0; padding-left: 20px; }
-.notice code { font-family: var(--mono); font-size: .88em; color: var(--bulb); }
+.notice code { font-family: var(--mono); font-size: .88em; color: var(--gold-deep); }
 .notice.good { border-left-color: var(--good); }
 .notice.bad  { border-left-color: var(--bad); }
 
 .placeholder-banner {
-  background: linear-gradient(90deg, var(--bulb), #ff8f3c);
-  color: #1a0f02; text-align: center; padding: 10px 20px;
-  font-size: .9rem; font-weight: 500;
+  background: var(--gold); color: var(--black); text-align: center;
+  padding: 10px 20px; font-size: .9rem; font-weight: 500;
 }
 .placeholder-banner strong { font-weight: 700; }
-.placeholder-banner a { color: #1a0f02; }
+.placeholder-banner a { color: var(--black); }
 
-/* --- forms ---------------------------------------------------------------------------------- */
+/* --- forms ----------------------------------------------------------------------------- */
 
 .field { display: grid; gap: 7px; margin-bottom: 18px; }
-.field label { font-size: .88rem; font-weight: 600; letter-spacing: .03em;
-               text-transform: uppercase; color: var(--ink-2); }
+.field label { font-size: .84rem; font-weight: 700; letter-spacing: .06em;
+               text-transform: uppercase; color: var(--ink); }
 .field input, .field select, .field textarea {
   font: inherit; padding: 12px 14px;
-  border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
-  background: #0e0909; color: var(--ink); width: 100%;
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--ink); width: 100%;
 }
-.field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(255,45,120,.4); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--gold); }
 .field textarea { min-height: 130px; resize: vertical; }
 .field .hint { font-size: .84rem; color: var(--ink-3); text-transform: none;
                letter-spacing: 0; font-weight: 400; }
 .field-row { display: grid; gap: 0 18px; grid-template-columns: 1fr; }
 @media (min-width: 620px) { .field-row { grid-template-columns: 1fr 1fr; } }
 
-/* --- tables ------------------------------------------------------------------------------------ */
+/* --- tables ------------------------------------------------------------------------------- */
 
 .table-scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .94rem; }

@@ -112,35 +112,38 @@ pass rather than one reload at a time.
 
 ## The look
 
-Broadway after dark. The structure borrows the modern landing-page formula —
-one dark base, one saturated accent, soft radial glow washes, a glass header,
-cards floating on big diffuse shadows with a hairline ring. The palette and
-type are Nashville.
+Black, gold and white. White page, black type, gold accents — and black
+carries the frame on every page (header, footer, and the closing panel), so all
+three colours run through the whole site rather than gold being a garnish.
 
-**Four values in `assets/css/site.css` change everything:**
+**The values in `assets/css/site.css` that change everything:**
 
 | Token | What it is |
 |---|---|
-| `--neon` `#ff2d78` | Marquee pink. Buttons, links, focus rings, the glowing phrase |
-| `--bulb` `#ffb341` | Bulb amber. The marquee rules, step numbers, list markers |
-| `--bg` `#0b0708` | Brick at night |
-| `--ink` `#f7f0ea` | Body text |
+| `--gold` `#d4af37` | Metallic gold. Buttons, rules, borders, bulbs — and text **only on black** |
+| `--gold-deep` `#7a5c0e` | The gold used for **text and links on white** |
+| `--black` `#0b0b0b` | Header, footer, closing panels, step numbers |
+| `--bg` `#ffffff` | The page |
+| `--ink` `#111111` | Body text |
 
-**This design commits to dark.** There is no light palette, because a
-neon-sign look rendered on white is a different design wearing the same markup.
-`color-scheme: dark` is declared so native form controls, scrollbars and
-autofill follow — that is the part that actually breaks when a dark site
-pretends it has not chosen. A forced-higher-contrast preference is honoured by
-lifting the secondary text rather than ignored.
+**The one rule about gold.** Metallic gold reads at 9.4:1 on black but only
+**2.1:1 on white** — fine for a fill or a rule, illegible as text. So any gold
+*text* on a white surface uses `--gold-deep`, which passes WCAG AA on white and
+on the pale gold tint. Every text/background pair in the stylesheet was checked
+numerically and all pass AA; if you change a colour, check it the same way.
+This is how a gold-and-white site ends up elegant *and* readable.
 
-**The marquee bulbs are CSS**, not an image — a repeating radial gradient with
-a drop shadow. Nothing to load, nothing to go missing, and they recolour with
-`--bulb`.
+`color-scheme: light` is declared so form controls and scrollbars match. A
+forced higher-contrast preference darkens the secondary text and deepens the
+gold rather than being ignored.
+
+**The marquee bulbs are CSS** — a repeating radial gradient — so there is
+nothing to load and they recolour with `--gold`.
 
 ### One glowing phrase in the headline
 
 The hero headline comes from `tagline` in `data/site.js`, so it stays editable
-without opening a page. Wrap one phrase in asterisks and it glows:
+without opening a page. Wrap one phrase in asterisks and it is set in gold with a gold underline (bright gold on the black panels):
 
 ```js
 tagline: "Photo magnets and portraits, made *while your guests wait*",

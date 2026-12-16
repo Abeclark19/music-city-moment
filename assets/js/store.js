@@ -51,14 +51,14 @@
     if (item.photos && item.photos.length && item.photos[0]) return esc(item.photos[0]);
     var svg =
       '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">' +
-      '<rect width="800" height="800" fill="#efe7dc"/>' +
-      '<rect x="150" y="170" width="500" height="380" rx="18" fill="#e2d7c7"/>' +
-      '<circle cx="400" cy="330" r="74" fill="#d3c5b1"/>' +
-      '<path d="M210 520 L330 410 L420 480 L530 380 L610 460 L610 520 Z" fill="#cbbca6"/>' +
+      '<rect width="800" height="800" fill="#f4f1ea"/>' +
+      '<rect x="150" y="170" width="500" height="380" rx="18" fill="#e7e1d3"/>' +
+      '<circle cx="400" cy="330" r="74" fill="#d4af37"/>' +
+      '<path d="M210 520 L330 410 L420 480 L530 380 L610 460 L610 520 Z" fill="#cfc6b0"/>' +
       '<text x="400" y="640" font-family="system-ui,sans-serif" font-size="40" font-weight="600" ' +
-      'fill="#8a8190" text-anchor="middle">PLACEHOLDER</text>' +
+      'fill="#6b6b6b" text-anchor="middle">PLACEHOLDER</text>' +
       '<text x="400" y="690" font-family="system-ui,sans-serif" font-size="22" ' +
-      'fill="#9d9484" text-anchor="middle">' + (label || "add a photo") + "</text>" +
+      'fill="#7a7a7a" text-anchor="middle">' + (label || "add a photo") + "</text>" +
       "</svg>";
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
