@@ -24,9 +24,14 @@
       "take a single order.",
       "  pickup     - handed over at the event, nothing posted",
       "  flat       - flat_cents on every order",
-      "  free_over  - flat_cents, waived above free_over_cents"
+      "  free_over  - flat_cents, waived above free_over_cents",
+      "",
+      "SET TO \"pickup\" so a test order can be completed end to end. Pickup is a",
+      "real answer for an events business -- magnets are handed over on the day --",
+      "but it charges nothing for postage, so change it to \"flat\" or",
+      "\"free_over\" before posting anything to anyone."
     ],
-    "mode": null,
+    "mode": "pickup",
     "flat_cents": null,
     "free_over_cents": null
   },
