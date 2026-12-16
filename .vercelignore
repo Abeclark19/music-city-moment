@@ -1,0 +1,4 @@
+# Not part of the website. Without this, Vercel would publish the test suite
+# and its fixtures as files anyone can browse.
+tests/
+.github/

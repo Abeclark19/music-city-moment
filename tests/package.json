@@ -1,0 +1,15 @@
+{
+  "name": "music-city-moment-tests",
+  "private": true,
+  "type": "module",
+  "description": "Tests for the site. Not part of the site: nothing here is deployed.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node run.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "jsdom": "26.1.0",
+    "puppeteer-core": "23.11.1"
+  }
+}

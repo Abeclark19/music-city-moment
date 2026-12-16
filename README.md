@@ -318,6 +318,16 @@ subfolder.
 
 ---
 
+## Tests
+
+`cd tests && npm install && npm test` runs every check — the checkout rules,
+every page on both hosts, real-browser layout and security policy, and a
+sanity check of your real content. They also run on GitHub after every push.
+See [tests/README.md](tests/README.md), including why most of them use sample
+content rather than yours, so editing `data/` will not break them.
+
+---
+
 ## Running it locally
 
 ```sh
