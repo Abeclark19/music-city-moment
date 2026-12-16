@@ -40,11 +40,65 @@
       return;
     }
 
+    // An absolute endpoint is taken at its word; a failed POST reports itself
+    // honestly either way. A RELATIVE endpoint is a claim about this host, and
+    // on a files-only host like GitHub Pages that claim is false. So ask.
+    var relative = endpoint.charAt(0) === "/";
+    if (relative && !probed) {
+      el.innerHTML =
+        '<button class="btn" style="width:100%" disabled>Checking payment\u2026</button>' +
+        '<div id="pay-result"></div>';
+      probe().then(function () { render(); });
+      return;
+    }
+    if (relative && probeFailed) {
+      el.innerHTML =
+        '<button class="btn" style="width:100%" disabled>Checkout not available here</button>' +
+        '<div class="notice" style="margin-bottom:0"><strong>This copy of the site cannot take payment.</strong>' +
+        "It is being served by a host that only serves files, so the checkout function is not running. " +
+        "The live site can take payment; this one is a preview." +
+        (SITE.email
+          ? ' To order, write to <a href="mailto:' + SITE.email + '">' + SITE.email + "</a>."
+          : "") +
+        "</div>";
+      return;
+    }
+
     el.innerHTML =
       '<button class="btn primary" style="width:100%" id="pay">Go to payment</button>' +
       '<div id="pay-result"></div>';
 
     document.getElementById("pay").addEventListener("click", pay);
+  }
+
+  /* --- is there actually a server behind this endpoint? --------------------
+     One cheap GET, once per page. If it answers, the Pay button goes live. If
+     it does not, the cart says why rather than offering a button that fails on
+     press -- which is the whole reason this check exists.
+     ---------------------------------------------------------------------- */
+
+  var probed = false, probeFailed = false;
+
+  function probe() {
+    probed = true;
+    var get = window.SHOP && window.SHOP.httpGetJson;
+    if (!get) return Promise.resolve();   // nothing to ask with; let the POST report it
+
+    var done = false;
+    return new Promise(function (resolve) {
+      var finish = function (failed) {
+        if (done) return;
+        done = true; probeFailed = failed; resolve();
+      };
+      // Never leave the button stuck on "Checking" because a host is slow.
+      // Timing out enables it: a slow server is still a server, and the POST
+      // reports its own failures honestly.
+      setTimeout(function () { finish(false); }, 4000);
+      get(endpoint.replace(/\/+$/, "") + "/health").then(
+        function () { finish(false); },
+        function () { finish(true); }
+      );
+    });
   }
 
   function pay() {

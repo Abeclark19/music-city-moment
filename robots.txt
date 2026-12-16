@@ -1,0 +1,17 @@
+# This deployment is a TEST SITE.
+#
+# It is served from a domain that does not match the business, so it must not
+# be indexed: pages indexed here would compete with the real address later, and
+# wedding content under an unrelated domain is confusing to anyone who finds it.
+#
+# vercel.json sends "x-robots-tag: noindex, nofollow" on every response as well,
+# because a robots.txt only asks crawlers not to CRAWL -- a page already linked
+# from elsewhere can still be indexed without being crawled. The header is what
+# actually keeps it out.
+#
+# AT LAUNCH, ON THE REAL DOMAIN: delete this file and remove the x-robots-tag
+# block from vercel.json. Leaving either in place makes the finished site
+# invisible to search, which is a slow and very quiet failure.
+
+User-agent: *
+Disallow: /

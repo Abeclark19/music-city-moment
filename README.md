@@ -1,10 +1,29 @@
 # Music City Moment
 
 On-the-spot photo magnets and portraits for weddings, parties and corporate
-events. A static website plus one small server for taking payment.
+events. A static website plus one small server function for taking payment.
 
-- **Site:** `https://abeclark19.github.io/music-city-moment/`
-- **Checkout Worker:** `worker/` — see [worker/README.md](worker/README.md)
+| | |
+|---|---|
+| **Test site** | `https://crewautomate.ai` — served by Vercel from this repo |
+| **Preview mirror** | `https://abeclark19.github.io/music-city-moment/` — GitHub Pages. Everything works except checkout |
+| **Checkout** | `api/checkout.js`, deployed with the site |
+
+> ### This is a test deployment
+>
+> `crewautomate.ai` is being used to try the site out. It does not match the
+> business, so **every response carries `x-robots-tag: noindex, nofollow`** and
+> `robots.txt` disallows everything. Without that, Google would index wedding
+> content under an unrelated domain, and those pages would still be in the
+> index competing with the real address months later.
+>
+> **At launch on the real domain, delete `robots.txt` and remove the
+> `x-robots-tag` block from `vercel.json`.** Leaving either in place makes the
+> finished site invisible to search — a slow and very quiet failure.
+>
+> While testing, use a **Stripe test key**, not a live one. Test keys begin
+> `sk_test_`. With a live key, a real card on a test site takes real money and
+> you own the refund.
 
 ---
 
@@ -110,6 +129,67 @@ nothing installed; the trade is that a nav change is nine edits.
 
 ---
 
+## Hosting: Vercel, from this repo
+
+Vercel serves the pages and runs `api/checkout.js` in the same deploy, so there
+is no second service to keep in step and no CORS round trip at all.
+
+### What I have already done
+
+- `api/checkout.js` and `api/health.js` — the checkout function and a health
+  check, both on the Edge runtime
+- `lib/checkout-core.js` — all the logic, shared with the Cloudflare Worker so
+  the rules exist exactly once
+- `vercel.json` — static config, security headers, and the noindex header
+- `data/site.js` → `checkout.endpoint: "/api"`
+- `robots.txt`
+
+### What only you can do
+
+Vercel needs your login, so these four steps are yours:
+
+1. **Point the Vercel project at this repo.** At vercel.com, either add a new
+   project importing `Abeclark19/music-city-moment`, or open the existing
+   crewautomate.ai project and change its Git source to this repo. Framework
+   preset: **Other**. No build command, output directory `.`.
+
+2. **Move the domain.** `crewautomate.ai` is currently attached to the project
+   serving the old "AI Automation Society" page. Remove it there, then add it
+   under **Settings → Domains** on this project. *This takes that page down —
+   which is the point, but it is the irreversible-feeling step.*
+
+3. **Set three environment variables** (Settings → Environment Variables):
+
+   | Name | Value | Type |
+   |---|---|---|
+   | `STRIPE_SECRET_KEY` | your `sk_test_…` key | **Secret** |
+   | `SITE_URL` | `https://crewautomate.ai` | Plain |
+   | `ALLOWED_ORIGINS` | `https://crewautomate.ai` | Plain |
+
+   Then redeploy — environment variables are read at deploy time, so one set
+   before a deploy is not picked up by a deploy that already happened.
+
+4. **Check it answers:** `https://crewautomate.ai/api/health` should return
+   `{"ok":true,"products":3,...}`. If that 404s, the functions did not deploy.
+
+### DNS probably needs no change at all
+
+`crewautomate.ai` already resolves to Vercel's own IP addresses through
+Cloudflare. Moving it between two projects in the same Vercel account usually
+needs no record edits. If Vercel does ask for a record, set it in Cloudflare as
+**DNS-only** (grey cloud) rather than proxied, or the certificate handshake
+fails in a way that looks like the site is simply broken.
+
+There are **no MX records** on the domain, so no email breaks.
+
+### If you ever host the pages somewhere that cannot run code
+
+`worker/` holds the same checkout as a Cloudflare Worker. Deploy that, and set
+`checkout.endpoint` in `data/site.js` to its full URL instead of `/api`. You do
+not need both. See [worker/README.md](worker/README.md).
+
+---
+
 ## How checkout works, and what it never does
 
 1. The browser sends **only `{ id, qty }`** to the Worker. No price, no total.
@@ -126,9 +206,12 @@ exactly why the key lives on the Worker and nowhere else.
 The Worker refuses a request that carries a price-shaped field rather than
 ignoring it, so anyone sending one is told plainly it was not honoured.
 
-Until `checkout.endpoint` is set in `data/site.js`, the cart still works and
-the Pay button is **disabled with a reason**. A buy button that fails when
-pressed is worse than one that is honestly switched off.
+`checkout.endpoint` is `/api`, which is a claim about the host. On a host that
+only serves files — the GitHub Pages mirror — that claim is false, so the cart
+**asks** before enabling anything: one `GET /api/health`, and if nothing
+answers, the Pay button is disabled and says this copy is a preview. A buy
+button that fails when pressed is worse than one honestly switched off, and
+checking beats hardcoding a list of hostnames.
 
 ---
 
@@ -161,8 +244,12 @@ will tell you so rather than appearing empty.
 - [ ] Name, description, email and service area set — orange banner gone
 - [ ] Packages describe what a guest actually gets, with real prices or "quoted"
 - [ ] `shipping.mode` chosen — checkout refuses until it is
-- [ ] Worker deployed, `STRIPE_SECRET_KEY` set, endpoint pasted into `site.js`
-- [ ] A real test order placed with a Stripe test card, end to end
+- [ ] Vercel project pointed at this repo, domain attached, three env vars set
+- [ ] `/api/health` answers on the live domain
+- [ ] A real test order placed with a Stripe **test** card, end to end
+- [ ] **On the real domain only:** `robots.txt` deleted and the `x-robots-tag`
+      block removed from `vercel.json`
+- [ ] Stripe key swapped from `sk_test_` to live, and one more real order tested
 - [ ] Real photos in `assets/img/` and listed in the catalog
 - [ ] Deposit and cancellation terms written on `about.html`
 - [ ] `<meta name="description">` edited in each page, not only in `site.js`

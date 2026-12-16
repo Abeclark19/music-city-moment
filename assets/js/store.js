@@ -507,6 +507,21 @@
   /* --- go --------------------------------------------------------------------- */
 
   function start() {
+    // Published BEFORE anything mounts. mountCart() fires cart:drawn, and
+    // checkout.js answers that event by looking for window.SHOP -- so handing
+    // it over afterwards left the first draw with nothing to read. Everything
+    // below is already populated by this point: validate() ran before start().
+    window.SHOP = {
+      catalog: catalog, products: products, packages: packages,
+      problems: problems, money: money, cartLines: cartLines,
+      readCart: readCart, setQty: setQty, shippingFor: shippingFor,
+      shippingState: shippingState, byId: byId, httpGetJson: httpGetJson,
+      // Exposed so the gallery page can fill its own placeholders from the
+      // same generator the product cards use, rather than carrying a second
+      // copy of the same SVG that drifts out of step.
+      placeholder: photoFor,
+    };
+
     mountProducts();
     mountPackages();
     mountProduct();
@@ -514,16 +529,6 @@
     paintCount();
     paintChrome();
 
-    window.SHOP = {
-      catalog: catalog, products: products, packages: packages,
-      problems: problems, money: money, cartLines: cartLines,
-      readCart: readCart, setQty: setQty, shippingFor: shippingFor,
-      shippingState: shippingState, byId: byId,
-      // Exposed so the gallery page can fill its own placeholders from the
-      // same generator the product cards use, rather than carrying a second
-      // copy of the same SVG that drifts out of step.
-      placeholder: photoFor,
-    };
     document.dispatchEvent(new CustomEvent("shop:ready"));
   }
 
@@ -537,11 +542,16 @@
      what lets the site be driven by a test harness.
      -------------------------------------------------------------------- */
 
-  function loadCatalog() {
+  // One GET, one transport decision, used for the catalog and for anything else
+  // the site needs to ask the server. checkout.js borrows this rather than
+  // repeating the fetch-or-XHR choice, because an endpoint that is checked
+  // with a different transport from the one that loaded the catalog is an
+  // endpoint that can disagree with itself about whether the server is there.
+  function httpGetJson(url) {
     return new Promise(function (resolve, reject) {
       if (typeof fetch === "function") {
         try {
-          fetch("data/catalog.json", { cache: "no-cache" })
+          fetch(url, { cache: "no-cache" })
             .then(function (r) {
               if (!r.ok) throw new Error("status " + r.status);
               return r.json();
@@ -552,20 +562,22 @@
       }
       try {
         var x = new XMLHttpRequest();
-        x.open("GET", "data/catalog.json", true);
+        x.open("GET", url, true);
         x.onload = function () {
           if (x.status >= 200 && x.status < 300) {
             try { resolve(JSON.parse(x.responseText)); }
-            catch (e) { reject(new Error("the file is not valid JSON")); }
+            catch (e) { reject(new Error("the response is not valid JSON")); }
           } else { reject(new Error("status " + x.status)); }
         };
         x.onerror = function () { reject(new Error("network error")); };
         x.send();
       } catch (e) {
-        reject(new Error("this browser could not request the file"));
+        reject(new Error("this browser could not make the request"));
       }
     });
   }
+
+  function loadCatalog() { return httpGetJson("data/catalog.json"); }
 
   function onCatalogFailed(err) {
     // With no prices there is nothing to sell, and a blank shop reads as a

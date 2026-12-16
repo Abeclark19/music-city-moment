@@ -1,4 +1,8 @@
-# Checkout Worker for Music City Moment.
+# Checkout Worker for Music City Moment -- the ALTERNATIVE host.
+#
+# If the site is served from Vercel, api/checkout.js already provides this
+# and deploys with the site. Only deploy this Worker if you are hosting the
+# pages somewhere that cannot run server code.
 #
 # Deploy:  npx wrangler deploy
 # Secret:  npx wrangler secret put STRIPE_SECRET_KEY
@@ -13,8 +17,8 @@ compatibility_date = "2026-01-01"
 [vars]
 # Which origins may create a checkout. A cross-origin request from anywhere
 # else is refused. Add your custom domain here when you have one.
-ALLOWED_ORIGINS = "https://abeclark19.github.io"
+ALLOWED_ORIGINS = "https://crewautomate.ai,https://abeclark19.github.io"
 
 # Where Stripe sends the customer back to. Must match where the site is served
 # from, including the subfolder if there is one.
-SITE_URL = "https://abeclark19.github.io/music-city-moment"
+SITE_URL = "https://crewautomate.ai"

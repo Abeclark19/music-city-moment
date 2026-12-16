@@ -49,18 +49,24 @@ window.SITE = {
   enquiries: { mode: "mailto", endpoint: "" },
 
   /* --- shop checkout ------------------------------------------------------
-     The URL of the checkout Worker in worker/. Until this is set, the cart
-     works but the Pay button is disabled and says why -- which is correct: a
-     buy button that fails silently is worse than one that is honestly off.
+     Where the checkout function lives.
 
-     Deploy the Worker (see worker/README.md), then paste its URL here, e.g.
-     "https://music-city-moment-checkout.YOURNAME.workers.dev".
+       "/api"                     the function in this repo, deployed with the
+                                  site on Vercel. Same origin, so there is no
+                                  CORS round trip at all. This is the default.
+       "https://....workers.dev"  a Cloudflare Worker instead (see worker/).
+
+     A relative endpoint only exists on a host that runs server code. The cart
+     checks before enabling the Pay button, so the GitHub Pages mirror -- which
+     serves files and nothing else -- says so plainly instead of offering a
+     button that 404s.
 
      There is no key in this file and there never should be. A static site
-     cannot hold a secret: anything here is readable by every visitor.
+     cannot hold a secret: anything here is readable by every visitor. The
+     Stripe key is an environment variable on Vercel.
      --------------------------------------------------------------------- */
 
   checkout: {
-    endpoint: "",
+    endpoint: "/api",
   },
 };
