@@ -1,0 +1,36 @@
+# Runs the whole test suite on every push and pull request.
+#
+# Vercel deploys every push to main regardless of this result -- this does not
+# block a deploy. It puts a red cross next to any commit that broke something,
+# so a bad change is noticed in minutes instead of by a customer.
+
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+
+      - run: npm ci
+
+      # GitHub's Ubuntu runners ship with Google Chrome. REQUIRE_BROWSER turns a
+      # missing browser into a failure, rather than a quietly skipped suite.
+      - run: npm test
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          REQUIRE_BROWSER: "1"
