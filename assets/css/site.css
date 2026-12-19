@@ -496,3 +496,6 @@ a:hover { color: var(--ink); }
 table { border-collapse: collapse; width: 100%; font-size: .94rem; }
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 th { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+/* The booking form's spam trap: off-screen, out of the tab order, hidden from screen readers. */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

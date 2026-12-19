@@ -113,6 +113,11 @@
           <label for="f_message">Anything else we should know</label>
           <textarea id="f_message" name="message"></textarea>
         </div>
+        <!-- Spam trap: people never see or fill this; bots usually do. -->
+        <div class="hp" aria-hidden="true">
+          <label for="f_website">Leave this empty</label>
+          <input id="f_website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
 
         <button class="btn primary" type="submit" style="width:100%">Send enquiry</button>
         <div id="enquiry-result" hidden></div>

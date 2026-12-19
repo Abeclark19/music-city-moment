@@ -62,6 +62,9 @@ await suite("Checkout, as a Cloudflare Worker", "checkout-worker.mjs", { WTEST: 
 const flat = await buildCheckout("v-flat", fixtureCatalog(withShipping("flat")));
 await suite("Checkout, as Vercel functions", "checkout-vercel.mjs", { V_CHECKOUT: flat.checkout, V_HEALTH: flat.health });
 
+// --- booking enquiries, to the cockpit --------------------------------------
+await suite("Booking enquiries, to the cockpit", "enquiry.mjs", {});
+
 // --- the pages, on both hosts ----------------------------------------------
 const site = siteCopy("site");
 const broken = siteCopy("broken", { patch: c => {

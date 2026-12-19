@@ -3,8 +3,10 @@
    ============================================================================
    Loaded only on cart.html, after store.js.
 
-   WHAT THIS SENDS: { items: [{ id, qty }] }. That is the whole request. No
-   price, no subtotal, no total. The Worker looks up every amount itself.
+   WHAT THIS SENDS: { items: [{ id, qty }], attempt }. No price, no
+   subtotal, no total. The Worker looks up every amount itself. `attempt` is
+   a random id made once per page, so a double-click is one payment page but
+   two customers with the same cart never share one.
 
    This is not belt-and-braces. Anyone can open dev tools and change a number
    before it is sent. If the server trusted it, the charge would be whatever
@@ -17,6 +19,12 @@
 
   var SITE = window.SITE || {};
   var endpoint = (SITE.checkout && SITE.checkout.endpoint) || "";
+  var attempt = (function () {
+    var b = new Uint8Array(12);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(b);
+    else for (var i = 0; i < b.length; i++) b[i] = Math.floor(Math.random() * 256);
+    return Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+  })();
 
   function host() { return document.getElementById("checkout-host"); }
 
@@ -135,6 +143,7 @@
       // Ids and quantities only. See the note at the top of this file.
       body: JSON.stringify({
         items: lines.map(function (l) { return { id: l.product.id, qty: l.qty }; }),
+        attempt: attempt,
       }),
     })
       .then(function (r) {

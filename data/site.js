@@ -39,16 +39,19 @@ window.SITE = {
   },
 
   /* --- bookings ----------------------------------------------------------
-     Event enquiries. A static page cannot send mail, so by default this
-     composes an email and hands it to the visitor's own mail app, and says so
-     above the button. Nothing is silently dropped.
+     Event enquiries go to /api/enquiry, which forwards them to the Music City
+     Moment cockpit. The form asks that endpoint first; until it answers
+     "connected" (COCKPIT_URL and INTAKE_SECRET set in Vercel) — and always on
+     the GitHub Pages copy — it falls back to composing an email in the
+     visitor's own mail app, and says so above the button. Nothing is silently
+     dropped either way.
 
      Paste a scheduling link into booking_url and the "Check your date" buttons
      point there instead.
      --------------------------------------------------------------------- */
 
   booking_url: "",
-  enquiries: { mode: "mailto", endpoint: "" },
+  enquiries: { mode: "endpoint", endpoint: "/api/enquiry" },
 
   /* --- shop checkout ------------------------------------------------------
      Where the checkout function lives.

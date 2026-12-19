@@ -7,11 +7,12 @@ let pass = 0, fail = 0; const fails = [];
 const ok = (n, c, d) => c ? pass++ : (fail++, fails.push(n + (d ? "  ->  " + d : "")));
 const eq = (n, g, w) => ok(n, g === w, `got ${JSON.stringify(g)}, want ${JSON.stringify(w)}`);
 
-let captured = null;
+let captured = null, capturedKey = null;
 const real = globalThis.fetch;
 globalThis.fetch = async (u, init) => {
   if (String(u).startsWith("https://api.stripe.com")) {
     captured = new URLSearchParams(init.body);
+    capturedKey = init.headers["idempotency-key"];
     return new Response(JSON.stringify({ url: "https://checkout.stripe.com/FAKE" }), { status: 200 });
   }
   return real(u, init);
@@ -104,6 +105,22 @@ console.log("=== env comes from process.env on Vercel ===");
   eq("missing key is reported", r2.status, 503);
   ok("names the secret", /STRIPE_SECRET_KEY/.test(r2.data?.error || ""));
   process.env.STRIPE_SECRET_KEY = savedKey;
+}
+
+console.log("=== one payment page per attempt, never a shared one ===");
+{
+  const key = async (body) => { await post(body); return capturedKey; };
+  const a1 = await key({ ...ITEM, attempt: "aaaaaaaa1111" });
+  const a2 = await key({ ...ITEM, attempt: "aaaaaaaa1111" });
+  const b1 = await key({ ...ITEM, attempt: "bbbbbbbb2222" });
+  eq("a double-click (same attempt) reuses the key", a2, a1);
+  ok("a different customer with the same cart gets a different key", b1 !== a1, `${a1} vs ${b1}`);
+  const n1 = await key(ITEM), n2 = await key(ITEM);
+  ok("without an attempt id, keys never collide", n1 !== n2);
+  const junk = await key({ ...ITEM, attempt: "<script>" });
+  ok("a malformed attempt id is not trusted", !String(junk).includes("<script>"));
+  await post(ITEM);
+  eq("what was bought rides along to Stripe", captured.get("metadata[items]"), "placeholder-magnet-set:2");
 }
 
 console.log("=== /api/health ===");
