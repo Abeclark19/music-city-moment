@@ -378,6 +378,12 @@ console.log("=== the Broadway look ===");
   eq("hero: and names the business for screen readers", logo?.getAttribute("alt"), "Music City Moment");
   ok("hero: its size is reserved, so the page does not jump as it loads",
      logo?.getAttribute("width") === "1640" && logo?.getAttribute("height") === "600");
+  const shots = [...doc.querySelectorAll(".moments-gallery img")];
+  eq("photos: four on the home page", shots.length, 4);
+  ok("photos: every one described for screen readers",
+     shots.every(i => (i.getAttribute("alt") || "").length > 20), shots.map(i => i.getAttribute("alt")).join(" | "));
+  ok("photos: every one has its size reserved and loads lazily",
+     shots.every(i => +i.getAttribute("width") > 0 && +i.getAttribute("height") > 0 && i.getAttribute("loading") === "lazy"));
   ok("hero: the marked phrase glows", !!h1.querySelector("span.neon"), h1.innerHTML.slice(0, 100));
   eq("hero: and it is the phrase the data file marked",
      h1.querySelector("span.neon").textContent, "while your guests wait");
@@ -437,7 +443,15 @@ for (const [path, magic, label] of [["assets/img/og.jpg", [0xff, 0xd8], "JPEG"],
                                     ["assets/img/apple-touch-icon.png", [0x89, 0x50], "PNG"],
                                     ["favicon.ico", [0x00, 0x00], "ICO"],
                                     ["assets/img/logo-820.webp", [0x52, 0x49], "WebP"],
-                                    ["assets/img/logo-1640.webp", [0x52, 0x49], "WebP"]]) {
+                                    ["assets/img/logo-1640.webp", [0x52, 0x49], "WebP"],
+                                    ["assets/img/moment-cart-760.webp", [0x52, 0x49], "WebP"],
+                                    ["assets/img/moment-cart-1400.webp", [0x52, 0x49], "WebP"],
+                                    ["assets/img/moment-press-480.webp", [0x52, 0x49], "WebP"],
+                                    ["assets/img/moment-press-900.webp", [0x52, 0x49], "WebP"],
+                                    ["assets/img/moment-magnet-480.webp", [0x52, 0x49], "WebP"],
+                                    ["assets/img/moment-magnet-900.webp", [0x52, 0x49], "WebP"],
+                                    ["assets/img/moment-broadway-480.webp", [0x52, 0x49], "WebP"],
+                                    ["assets/img/moment-broadway-900.webp", [0x52, 0x49], "WebP"]]) {
   const r = await fetch(BASE + "/" + path);
   const b = new Uint8Array(await r.arrayBuffer());
   ok(`${path} served`, r.status === 200, "status " + r.status);

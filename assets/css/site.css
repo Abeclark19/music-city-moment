@@ -295,6 +295,23 @@ a:hover { color: var(--ink); }
   background: var(--gold); border-radius: 2px;
 }
 
+/* Home-page photos: one wide shot, then three tall ones, centred under a
+   centred heading. Below the fold, so they load lazily. */
+.moments .section-head { justify-content: center; text-align: center; }
+.moments .section-head h2::after { margin-left: auto; margin-right: auto; }
+.moments-gallery { max-width: 960px; margin-inline: auto; }
+.moments-feature { margin: 0; }
+.moments-gallery img {
+  display: block; width: 100%; height: auto; border-radius: var(--radius);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, .45), 0 14px 34px -18px rgba(0, 0, 0, .45);
+  background: #111;
+}
+.moments-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+@media (max-width: 619px) {
+  .moments-row { gap: 8px; margin-top: 8px; }
+  .moments-gallery img { border-radius: var(--radius-sm); }
+}
+
 .split { display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start; }
 @media (min-width: 880px) { .split { grid-template-columns: 1.08fr .92fr; } }
 
