@@ -294,6 +294,13 @@ it until its domain is added to `script-src` (and usually `connect-src` and
 `frame-src`) in `vercel.json`. That is the policy working, not a bug. A plain
 *link* to Calendly or Stripe needs no change; only embeds do.
 
+**Analytics** is Vercel Web Analytics, loaded by `assets/js/analytics.js`. It
+needed no policy change: the script and the visit counts it sends both live on
+this site's own address, and it sets no cookies, so there is no cookie banner.
+It does nothing until switched on in the Vercel dashboard (project →
+**Analytics** → **Enable**), and it skips the GitHub Pages copy and local
+servers, where `/_vercel/` does not exist. There is deliberately no chat widget.
+
 The checkout pages also refuse to be framed by other sites, the browser is
 told the site never needs the camera, microphone or location, and HSTS keeps
 every visit on HTTPS.
@@ -358,5 +365,6 @@ will tell you so rather than appearing empty.
 - [ ] Checked on a phone
 - [ ] **On the real domain:** `music-city-moment.vercel.app` replaced in the
       `og:` tags of every page, so shared links show the real address
-- [ ] Any analytics or chat widget added to `script-src` in `vercel.json`
+- [ ] Analytics switched on in the Vercel dashboard (project → Analytics → Enable)
+- [ ] Any *further* third-party script or widget added to `script-src` in `vercel.json`
 - [ ] Contact email is one you read, and is not your personal address
