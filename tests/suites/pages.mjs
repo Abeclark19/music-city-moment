@@ -373,6 +373,11 @@ console.log("=== the Broadway look ===");
 {
   const { doc, win } = await load("index.html");
   const h1 = doc.querySelector("h1");
+  const logo = doc.querySelector(".hero img.hero-logo");
+  ok("hero: the logo is on the home page", !!logo);
+  eq("hero: and names the business for screen readers", logo?.getAttribute("alt"), "Music City Moment");
+  ok("hero: its size is reserved, so the page does not jump as it loads",
+     logo?.getAttribute("width") === "1640" && logo?.getAttribute("height") === "600");
   ok("hero: the marked phrase glows", !!h1.querySelector("span.neon"), h1.innerHTML.slice(0, 100));
   eq("hero: and it is the phrase the data file marked",
      h1.querySelector("span.neon").textContent, "while your guests wait");
@@ -430,7 +435,9 @@ for (const p of ["index.html", "packages.html", "gallery.html", "shop.html", "ca
 }
 for (const [path, magic, label] of [["assets/img/og.jpg", [0xff, 0xd8], "JPEG"],
                                     ["assets/img/apple-touch-icon.png", [0x89, 0x50], "PNG"],
-                                    ["favicon.ico", [0x00, 0x00], "ICO"]]) {
+                                    ["favicon.ico", [0x00, 0x00], "ICO"],
+                                    ["assets/img/logo-820.webp", [0x52, 0x49], "WebP"],
+                                    ["assets/img/logo-1640.webp", [0x52, 0x49], "WebP"]]) {
   const r = await fetch(BASE + "/" + path);
   const b = new Uint8Array(await r.arrayBuffer());
   ok(`${path} served`, r.status === 200, "status " + r.status);
