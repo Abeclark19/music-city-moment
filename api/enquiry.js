@@ -29,9 +29,15 @@ const FIELDS = ["name", "email", "phone", "date", "type", "venue", "guests", "pa
 export default async function handler(request) {
   const base = (process.env.COCKPIT_URL || "").replace(/\/+$/, "");
   const secret = process.env.INTAKE_SECRET || "";
-  const configured = /^https:\/\//.test(base) && secret.length >= 16;
+  // Names what is wrong with the setup, never the values themselves.
+  const problems = [];
+  if (!base) problems.push("COCKPIT_URL is not set");
+  else if (!/^https:\/\/[^/\s]+/.test(base)) problems.push("COCKPIT_URL must start with https://");
+  if (!secret) problems.push("INTAKE_SECRET is not set");
+  else if (secret.length < 16) problems.push("INTAKE_SECRET is too short");
+  const configured = problems.length === 0;
 
-  if (request.method === "GET") return json({ ok: true, configured });
+  if (request.method === "GET") return json({ ok: true, configured, ...(configured ? {} : { problems }) });
   if (request.method !== "POST") return json({ error: "Use POST." }, 405);
 
   // Same-origin browsers send no Origin; a stated foreign one is refused.

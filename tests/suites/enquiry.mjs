@@ -40,12 +40,14 @@ console.log("=== the function, not connected ===");
   delete process.env.COCKPIT_URL; delete process.env.INTAKE_SECRET;
   const g = await (await enquiry(new Request("https://site.example/api/enquiry"))).json();
   eq("reports not configured", g.configured, false);
+  eq("and says which settings are missing", (g.problems || []).join("; "), "COCKPIT_URL is not set; INTAKE_SECRET is not set");
   const r = await post(FORM);
   eq("refuses to pretend", r.status, 503);
   eq("nothing forwarded", sent.length, 0);
   process.env.COCKPIT_URL = "http://cockpit.example"; process.env.INTAKE_SECRET = SECRET;
-  eq("a plain-http cockpit does not count as connected",
-     (await (await enquiry(new Request("https://site.example/api/enquiry"))).json()).configured, false);
+  const plain = await (await enquiry(new Request("https://site.example/api/enquiry"))).json();
+  eq("a plain-http cockpit does not count as connected", plain.configured, false);
+  ok("and the reason names the setting, not its value", plain.problems?.[0] === "COCKPIT_URL must start with https://" && !JSON.stringify(plain).includes(SECRET));
 }
 
 console.log("=== the function, connected ===");
